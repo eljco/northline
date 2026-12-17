@@ -229,6 +229,51 @@ button.p{border-radius:8px;box-shadow:0 4px 14px #237bff45}button.p:hover{backgr
 .t .img{border:0;background:radial-gradient(ellipse,color-mix(in srgb,var(--rc) 28%,transparent),transparent 70%);margin:0;aspect-ratio:4/3}
 .t small{display:block;color:var(--mut);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.t b{font-size:14px}.t .fl{margin:6px 0 0;height:3px}.t .fl i{height:9px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* themes */
+.box,.col,.post,.side,.pop,.cats,.kpis>div{background:var(--card)}
+header{background:var(--card)}.pimg,.dimg{background:linear-gradient(180deg,var(--card) 10%,color-mix(in srgb,var(--rc) 42%,var(--card)))}
+.t{background:var(--raise)}button:hover,.t:hover,.cats button.on,.seg button.on,.tabs2 button.on,.rg button.on,.wb button.on{background:color-mix(in srgb,var(--ink) 11%,var(--raise))}
+button.p:hover{background:var(--acc);filter:brightness(1.15)}
+[data-th=noir]{--bg:#08090b;--card:#101114;--raise:#1a1c21;--well:#0b0c0e;--line:#23252b}
+[data-th=light]{--bg:#eef0f4;--card:#fff;--raise:#e8ebf1;--well:#f5f6f9;--ink:#171a21;--mut:#5d6473;--line:#d8dce5;--acc2:#d9e7ff;--good:#14803c;--bad:#c92a2a}
+[data-th=green]{--bg:#0d1716;--card:#13211f;--raise:#1c302d;--well:#101b1a;--line:#223a36;--acc:#0f9d84;--acc2:#123f37}
+[data-th=neon]{--bg:#0e0816;--card:#180f26;--raise:#261838;--well:#120b1d;--line:#3a2356;--acc:#e81ce8;--acc2:#471252}
+[data-th=legacy]{--bg:#232323;--card:#2d2d2d;--raise:#3a3a3a;--well:#282828;--line:#444;--acc:#5b8dd9;--acc2:#34435c}
+[data-th=winter]{--bg:#0d1612;--card:#131f1a;--raise:#1e2d26;--well:#101a15;--line:#26382f;--acc:#f2b83b;--acc2:#4a3a14;--onacc:#1b1405}
+[data-th=winter] .pc{position:relative}
+[data-th=winter] .pc::before{content:'';position:absolute;left:0;right:0;top:0;height:10px;z-index:3;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 10' preserveAspectRatio='none'%3E%3Cpath fill='%23eef6ff' d='M0 0H80V4C70 10 64 2 52 4S36 9 26 5 8 3 0 6Z'/%3E%3C/svg%3E") repeat-x;background-size:110px 10px}
+[data-th=winter] header::after{content:'';position:absolute;left:0;right:0;top:0;height:12px;pointer-events:none;background:radial-gradient(circle at 16px 6px,#ff4d4d 3px,#ff4d4d55 5px,transparent 7px),radial-gradient(circle at 48px 8px,#ffd24a 3px,#ffd24a55 5px,transparent 7px),radial-gradient(circle at 80px 5px,#4be07a 3px,#4be07a55 5px,transparent 7px);background-size:96px 12px}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35;display:none}
+.thm{width:208px}.thm h4{margin:0 0 12px;text-align:center}.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tgrid button{padding:8px 0}.tgrid i{display:block;width:20px;height:20px;border-radius:50%;margin:0 auto 4px;border:1px solid var(--line)}.tgrid button.on{border-color:var(--acc)}
+.tsw{display:flex;justify-content:space-around;margin-top:12px}.tsw label{text-align:center;cursor:pointer}.tsw input{display:block;margin:6px auto 0;width:18px;height:18px;accent-color:var(--acc)}
+
+/* details */
+button,input,textarea,.dd>button,.srch,.tt,.tip,.ptt,.stt2,.menu button,.tgrid button{border-radius:6px}
+.box,.col,.post,.side,.pop,.cats,.pc,.kpis>div{border-radius:10px}.t,.sl,.img,.cw svg{border-radius:8px}
+button.p{box-shadow:none}.pp em,.dl,.phz,.tag{border-radius:20px!important}
+.seg{background:var(--card);padding:3px;border-radius:8px;gap:2px}.seg button,.seg button:first-child,.seg button:last-child{border:0;margin:0;border-radius:6px;background:transparent}
+input,textarea{border-color:transparent;background:var(--raise)}input:hover{border-color:var(--line)}
+input[type=number]{-moz-appearance:textfield}input::-webkit-inner-spin-button{-webkit-appearance:none}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:17px!important;height:17px!important;margin:0;padding:0;flex:none;border:2px solid var(--mut);border-radius:4px;background:transparent;display:inline-grid;place-content:center;cursor:pointer;vertical-align:-3px}
+input[type=checkbox]:checked{background:var(--acc);border-color:var(--acc)}input[type=checkbox]:checked::after{content:'';width:4px;height:8px;border:solid var(--onacc);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.tsw input[type=checkbox]{width:38px!important;height:22px!important;border:0;border-radius:20px;background:var(--raise);display:block;position:relative;margin:6px auto 0}
+.tsw input[type=checkbox]:checked{background:var(--acc)}.tsw input[type=checkbox]::after,.tsw input[type=checkbox]:checked::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border:0;border-radius:50%;background:#fff;transform:none;transition:left .18s}.tsw input[type=checkbox]:checked::after{left:19px}
+select{display:none}.dd{display:inline-block;min-width:0}.dd>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;border-color:transparent;white-space:nowrap}
+.dd>button::after{content:'';border:4px solid transparent;border-top-color:var(--mut);margin-top:4px}
+.ddm{position:fixed;z-index:60;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px;max-height:260px;overflow:auto;box-shadow:0 12px 32px #0008;scrollbar-width:thin}.ddm button{display:block;width:100%;text-align:left;border:0;background:none;white-space:nowrap}.ddm button:hover{background:var(--raise)}.ddm button.on{color:var(--acc)}
+.dual{position:relative;height:22px;margin-bottom:8px}.dual .trk{position:absolute;left:0;right:0;top:9px;height:5px;border-radius:5px;background:var(--acc)}.dual .trk.w{background:linear-gradient(90deg,#0b8a14 0 7%,#93c83d 7% 38%,#bd656b 38% 45%,#ff2a2a 45%)}
+.dual input[type=range]{position:absolute;inset:0;width:100%;height:22px;background:none;border:0;pointer-events:none}
+.dual input[type=range]::-webkit-slider-thumb{pointer-events:auto;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #000a}.dual input[type=range]::-moz-range-thumb{pointer-events:auto;width:13px;height:13px;border-radius:50%;background:#fff}
+.wb button{border-radius:20px}.srch kbd{font:11px var(--f1);color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:1px 7px}
+details.fg summary{text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink);gap:6px}.inf{width:14px;height:14px;border:1px solid var(--mut);border-radius:50%;font:600 9px/12px var(--f1);text-align:center;color:var(--mut);cursor:help}.rs{margin-left:auto;background:none;border:0;padding:0 4px;font-size:11.5px;color:var(--mut)}
+.pimg{height:178px;padding-bottom:26px}.pc .ph1 b{font-weight:500}
+.eye2{position:absolute;top:8px;right:8px;display:flex;gap:5px;align-items:center;font-size:12px;padding:3px 9px;border-radius:20px;background:#0004;border:1px solid #ffffff14;color:#cfd5e2}.eye2 .ic{width:14px;height:14px}
+.acts{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:5px}.acts button{width:30px;height:26px;padding:0;border-radius:20px;background:#0005;border-color:#ffffff14}.acts .ic{width:14px;height:14px;color:#cfd5e2}
+.pimg .note{top:8px;left:8px;right:auto}.pimg .tm{display:none}.pimg .tag{left:8px;right:auto;bottom:auto;top:36px}.chm{top:40px}
+.star{background:none;border:0;padding:0;font-size:17px;line-height:1;color:var(--mut)}.star:hover{background:none}.star.on{color:#ff9d0a}
+.pft .foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+.cats button::after{content:'';display:inline-block;border:4px solid transparent;border-top-color:var(--mut);margin:0 0 -2px 8px}
 </style>
 </head>
 <body>
@@ -238,10 +283,12 @@ button.p{border-radius:8px;box-shadow:0 4px 14px #237bff45}button.p:hover{backgr
   <span class="mut st"><i class="dot"></i>Bots online</span>
   <div class="balw"><div class="bal" id="balb" onclick="togBal(event)"><span id="bal"></span><em>Funds <svg class='ic' viewBox='0 0 24 24' style='width:12px;height:12px'><path d='M6 9l6 6 6-6'/></svg></em></div>
    <div class="pop" id="pop"><div class="row mut"><span>Total balance</span><b id="tot"></b></div><div class="pbar"><i id="pfill"></i></div><div class="row"><span>Available<div class="mut">Use to trade, bid and buy</div></span><b id="bal2"></b></div><div class="row"><span>Listed for sale<div class="mut">Credited when sold, minus fee</div></span><b id="listed"></b></div><div class="row sum"><span class="mut">Site profit (admin)</span><b id="profit" class="good"></b></div><button class="p" style="width:100%;margin-top:10px" onclick="tab('dep')">Deposit</button></div></div>
+<div class="um" id="thw"><button aria-label="Themes" onclick="$('#th').classList.toggle('open')"><svg class='ic' viewBox='0 0 24 24'><path d='M12 3a9 9 0 100 18c2 0 2-1.500 1.500-2.500S14 16 16 16h2a3 3 0 003-3c0-6-4-10-9-10z'/><circle cx='8' cy='10' r='1'/><circle cx='12' cy='7.500' r='1'/><circle cx='16' cy='10' r='1'/></svg></button><div class="pop thm" id="th"><h4>Choose theme</h4><div class="tgrid" id="tg"></div><div class="tsw"><label>Snow<input type="checkbox" id="sn" onchange="setSnow(this.checked)"></label><label>Music<input type="checkbox" id="mu" onchange="setMusic(this.checked)"></label></div></div></div>
 <div class="um"><button class="av0" aria-label="Account menu" onclick="event.stopPropagation();$('#um').classList.toggle('open')">Y</button><div class="pop menu" id="um"><button onclick="tab('dep')">Deposit</button><button onclick="tab('sell')">Sell items</button><button onclick="tab('p2p')">Market</button><button onclick="tab('forum')">Community</button><button onclick="tab('admin')">Pricing</button></div></div>
 </header>
 <main id="view"></main>
 <div id="toast"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
 <script>
 const COL={Consumer:'#b0c3d9',Industrial:'#5e98d9','Mil-Spec':'#4b69ff',Restricted:'#8847ff',Classified:'#d32ee6',Covert:'#eb4b4b',Contraband:'#e4ae39'};
 const MARKET=[
@@ -311,20 +358,24 @@ const cdBase=i=>i.auc&&i.ends?(parseInt(i.ends)||1)*3600:(Math.floor(Math.abs(Ma
 const cdLeft=i=>Math.max(0,cdBase(i)-Math.floor((Date.now()-T0)/1000));
 const fmtCd=t=>{const d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),x=t%60,z=n=>String(n).padStart(2,'0');return (d?d+'d ':'')+z(h)+':'+z(m)+':'+z(x)};
 setInterval(()=>document.querySelectorAll('.cd').forEach(e=>{const i=S.p2p.find(x=>x.id==e.dataset.id);if(i)e.textContent=fmtCd(cdLeft(i))}),1000);
-function pcard(i){const m=i.name.match(/^(.*?) \| (.*?) \((\w+)\)$/),w=wearOf(i),f=floatOf(i),d=i.ask-i.mkt,pc=(i.ask/i.mkt-1)*100,hrs=parseInt(i.ends)||0;
- return `<div class='pc' style='--rc:${COL[i.r]}' onclick='S.focus=${i.id};render()'><div class='ph1'><b>${m?esc((/Knife|Karambit|Bayonet|Gloves|Wraps/.test(m[1])?'\u2605 ':'')+m[1]+' | '+m[2]):esc(i.name)}</b><span>${WEAR[w]||'&nbsp;'}${i.phase?` <i class='phz' style='--pc:${PHC[i.phase]}'>${i.phase}</i>`:''}${i.fade!=null?` <i class='phz' style='--pc:#e0549f'>Fade ${i.fade}%</i>`:''}${i.blue!=null?` <i class='phz' style='--pc:#4b8bff'>Blue ${i.blue}%</i>`:''}</span></div>
- <div class='pimg'><span class='tm'>${ago(i)}</span>${noteTag(i)}${imgTag(i)}${skRow(i)}${i.charm?`<span class='chm'>${skImg('Charm | '+i.charm,30)}</span><span class='stt2 rt'><b>Charm | ${esc(i.charm)}</b>Reference price: <b>${e2(CHP[i.charm]||3)}</b></span>`:''}${i.auc?`<span class='tag'>Auction</span>`:''}</div>
- <div class='pb'><div class='pp'><b class='ptip'>${e2(i.ask)}<span class='ptt'><span><i>Base price</i><b>${e2(i.mkt)}</b></span><span><i>Item factor</i><b class='${d<=0?'good':'bad'}'>${d<=0?'':'+'}${e2(d)}</b></span><span class='fin'><i>Final price</i><b>${e2(i.ask)}</b></span><small>Powered by SkinMail Appraiser</small></span></b><em class='${d<=0?'g':'r'}'>${d<=0?'&minus;':'+'}${Math.abs(pc).toFixed(1)}%</em></div>
- <div class='pref'><span>Market<b>${e2(i.mkt)}</b></span><span>Bots<b>${e2(botAsk(i))}</b></span></div>
- <div class='pfl'><div class='fl'><i style='left:${Math.min(99,f*100).toFixed(2)}%'></i></div><div class='pfv'><span>${f.toFixed(8)}</span><span>${esc(i.seller)}</span></div></div>
- <div class='pft'><span class='on'><i class='od ${i.id%3?'':'live'}'></i>${i.id%3?'Offline':'Online'}</span><span>${i.auc?i.bids+' bids':'Buy now'}</span><div class='ex3'><span>${i.auc?'Ends in':'Expires in'}</span><b class='cd' data-id='${i.id}'>${fmtCd(cdLeft(i))}</b></div><div class='pbar2'><i style='width:${Math.max(6,Math.min(100,cdLeft(i)/864))}%'></i></div></div></div></div></div>`}
-const G=(id,t,h)=>`<details class='fg' ${S.open[id]?'open':''} ontoggle="S.open['${id}']=this.open"><summary>${t}<svg class='ic' viewBox='0 0 24 24' style='width:12px;height:12px'><path d='M6 9l6 6 6-6'/></svg></summary><div class='gb'>${h}</div></details>`;
+function pcard(i){const m=i.name.match(/^(.*?) \| (.*?) \((\w+)\)$/),w=wearOf(i),f=floatOf(i),d=i.ask-i.mkt,pc=(i.ask/i.mkt-1)*100,h=hs(i.name+i.id),on=S.fav.has(i.id);
+ const svg=p=>`<svg class='ic' viewBox='0 0 24 24'>${p}</svg>`;
+ return `<div class='pc' style='--rc:${COL[i.r]}' onclick='S.focus=${i.id};render()'><div class='ph1'><b>${m?esc((/Knife|Karambit|Bayonet|Gloves|Wraps/.test(m[1])?'★ ':'')+m[1]+' | '+m[2]):esc(i.name)}</b><span>${WEAR[w]||'&nbsp;'}${i.phase?` <i class='phz' style='--pc:${PHC[i.phase]}'>${i.phase}</i>`:''}</span></div>
+ <div class='pimg'>${noteTag(i)}<span class='eye2'>${IC.eye}${1+h%60}</span>${imgTag(i)}${skRow(i)}${i.charm?`<span class='chm'>${skImg('Charm | '+i.charm,30)}</span><span class='stt2 rt'><b>Charm | ${esc(i.charm)}</b>Reference price: <b>${e2(CHP[i.charm]||3)}</b></span>`:''}${i.auc?`<span class='tag'>Auction</span>`:''}<span class='acts'><button title='Find similar' onclick='event.stopPropagation();dtSimilar(${i.id})'>${svg("<rect x='4' y='4' width='12' height='12' rx='2'/><path d='M9 20h9a2 2 0 002-2V9'/>")}</button><button title='Inspect' onclick='event.stopPropagation();S.focus=${i.id};render()'>${svg("<circle cx='10' cy='10' r='6'/><path d='M15 15l5 5M10 7v6M7 10h6'/>")}</button></span></div>
+ <div class='pb'><div class='pp'><b class='ptip'>${e2(i.ask)}<span class='ptt'><span><i>Base price</i><b>${e2(i.mkt)}</b></span><span><i>Item factor</i><b class='${d<=0?'good':'bad'}'>${d<=0?'':'+'}${e2(d)}</b></span><span class='fin'><i>Final price</i><b>${e2(i.ask)}</b></span></span></b><em class='${d<=0?'g':'r'}'>${d<=0?'−':'+'}${Math.abs(pc).toFixed(1)}%</em></div>
+ <div class='pfl'><div class='fl'><i style='left:${Math.min(99,f*100).toFixed(2)}%'></i></div><div class='pfv'><span style='color:var(--ink)'>${f.toFixed(10)} <small class='mut'>(#${1+h%900})</small></span><span>${h%1000}</span></div></div>
+ <div class='pft'><span class='on'><i class='od ${i.id%3?'':'live'}'></i>${i.id%3?'Offline':'Online'}</span><span class='cd' data-id='${i.id}'>${fmtCd(cdLeft(i))}</span><div class='foot'><span>${i.auc?i.bids+' bids':esc(i.seller)}</span><button class='star ${on?'on':''}' aria-label='Watch' onclick='event.stopPropagation();fav(${i.id})'>${on?'★':'☆'}</button></div></div></div></div>`}
+function fav(id){S.fav.has(id)?S.fav.delete(id):S.fav.add(id);render()}
+function secReset(k){const P=S.pf;({price:()=>P.min=P.max='',wear:()=>{P.wear=[];P.fmin=P.fmax=''},fade:()=>P.fdmin=P.fdmax='',blue:()=>P.blmin=P.blmax='',phase:()=>P.phase=[],stickers:()=>{P.sk=['','',''];P.sl=['any','any','any'];P.sticker=0},charms:()=>P.charm='',rarity:()=>P.rar=[],collection:()=>P.col='any',listing:()=>{P.lt='all';P.norare=0},special:()=>P.stt=0})[k]();render()}
+function dual(el,a,b,max){const r=el.parentNode.querySelectorAll('input'),x=+r[0].value,y=+r[1].value,lo=Math.min(x,y),hi=Math.max(x,y);S.pf[a]=lo>0?String(lo):'';S.pf[b]=hi<max?String(hi):'';const n=el.closest('.gb').querySelectorAll('input[type=number]');n[0].value=S.pf[a];n[1].value=S.pf[b];p2pRender()}
+const DU=(a,b,max,step,cl='')=>`<div class='dual'><span class='trk ${cl}'></span>${[[a,0],[b,max]].map(([k,dv])=>`<input type='range' min='0' max='${max}' step='${step}' value='${S.pf[k]===''?dv:S.pf[k]}' oninput="dual(this,'${a}','${b}',${max})">`).join('')}</div>`;
+const G=(id,t,h)=>`<details class='fg' ${S.open[id]?'open':''} ontoggle="S.open['${id}']=this.open"><summary>${t}<span class='inf' title='Filter listings by ${t.toLowerCase()}'>i</span><button class='rs' onclick="event.preventDefault();event.stopPropagation();secReset('${id}')">× Reset</button><svg class='ic' viewBox='0 0 24 24' style='width:12px;height:12px'><path d='M6 9l6 6 6-6'/></svg></summary><div class='gb'>${h}</div></details>`;
 function p2pRender(){const g=$('#p2pg');if(!g)return;const L=p2pList();g.innerHTML=L.map(pcard).join('')||'<p class="mut">No listings match these filters.</p>';$('#p2pc').textContent=L.length}
 S.open={price:1,wear:1,float:1,stickers:1,rarity:1,fade:1,blue:1,phase:1,special:1};
 function pfSet(k,v,full){S.pf[k]=v;full?render():p2pRender()}
 function pfTog(k,v){const a=S.pf[k],j=a.indexOf(v);j<0?a.push(v):a.splice(j,1);render()}
 function pfReset(){S.pf={q:'',min:'',max:'',wear:[],rar:[],phase:[],col:'any',charm:'',fdmin:'',fdmax:'',blmin:'',blmax:'',norare:0,fmin:'',fmax:'',sk:['','',''],sl:['any','any','any'],sticker:0,stt:0,cat:'All',sort:'deal',lt:'all'};render()}
-document.addEventListener('click',e=>{if(!e.target.closest('.um'))$('#um').classList.remove('open')});
+document.addEventListener('click',e=>{if(!e.target.closest('#um')&&!e.target.closest('.av0'))$('#um').classList.remove('open')});
 function togBal(e){e.stopPropagation();$('#pop').classList.toggle('open')}document.addEventListener('click',e=>{if(!e.target.closest('.balw'))$('#pop').classList.remove('open')});
 const ADM=[['botSell','Bot sell markup','Added on top of market when users take a skin from the bots.',2,15],['botBuy','Bot buy discount','Taken off market when bots buy a skin from users.',2,15],['instant','Instant sell margin','Your cut when a user sells for instant balance.',5,10],['p2pFee','P2P seller fee','Charged to the seller when a P2P sale completes.',2,10]];
 function admStep(k,d){const r=ADM.find(x=>x[0]===k);admSet(k,Math.round((S.cfg[k]+d)*2)/2)}
@@ -348,10 +399,9 @@ p2p(){const P=S.pf,W=['FN','MW','FT','WW','BS'];
  return `${S.focus?`<div class='modal' onclick='S.focus=null;render()'><div class='mbox' onclick='event.stopPropagation()'><button class='mx' onclick='S.focus=null;render()'>Close</button>${focusPanel()}</div></div>`:''}
  <div class='cats'>${Object.keys(PT).map(c=>`<button class='${P.cat===c?'on':''}' onclick="pfSet('cat','${c}',1)">${c}</button>`).join('')}</div>
  <div class='mk'><aside class='side'>
-  <div class='fg'><div class='srch'><svg class='ic' viewBox='0 0 24 24'><circle cx='10.5' cy='10.5' r='6'/><path d='M15.2 15.2l5.3 5.3'/></svg><input type='text' placeholder='Search items...' value='${esc(P.q)}' oninput="pfSet('q',this.value)"></div></div>
-  ${G('price','Price',`<div class='pr2'><label>From<input type='number' min='0' placeholder='0' value='${P.min}' oninput="pfSet('min',this.value)"></label><label>To<input type='number' min='0' placeholder='Any' value='${P.max}' oninput="pfSet('max',this.value)"></label></div>`)}
-  ${G('wear','Wear',`<div class='wb'>${W.map(w=>`<button class='${P.wear.includes(w)?'on':''}' onclick="pfTog('wear','${w}')">${w}</button>`).join('')}</div>`)}
-  ${G('float','Float',`<div class='pr2'><label>Min<input type='number' step='0.01' min='0' max='1' placeholder='0' value='${P.fmin}' oninput="pfSet('fmin',this.value)"></label><label>Max<input type='number' step='0.01' min='0' max='1' placeholder='1' value='${P.fmax}' oninput="pfSet('fmax',this.value)"></label></div>`)}
+  <div class='fg'><div class='srch'><svg class='ic' viewBox='0 0 24 24'><circle cx='10.5' cy='10.5' r='6'/><path d='M15.2 15.2l5.3 5.3'/></svg><input type='text' placeholder='Search items...' value='${esc(P.q)}' oninput="pfSet('q',this.value)"><kbd>/</kbd></div></div>
+  ${G('price','Price',DU('min','max',6000,10)+`<div class='pr2'><label>From<input type='number' min='0' placeholder='0' value='${P.min}' oninput="pfSet('min',this.value)"></label><label>To<input type='number' min='0' placeholder='∞' value='${P.max}' oninput="pfSet('max',this.value)"></label></div>`)}
+  ${G('wear','Wear',DU('fmin','fmax',1,0.01,'w')+`<div class='pr2'><label>Minimum<input type='number' step='0.01' min='0' max='1' placeholder='0' value='${P.fmin}' oninput="pfSet('fmin',this.value)"></label><label>Maximum<input type='number' step='0.01' min='0' max='1' placeholder='1' value='${P.fmax}' oninput="pfSet('fmax',this.value)"></label></div><div class='wb' style='margin-top:10px'>${W.map(w=>`<button class='${P.wear.includes(w)?'on':''}' onclick="pfTog('wear','${w}')">${w}</button>`).join('')}</div>`)}
   ${G('fade','Fade %',`<div class='gbar' style='--g:linear-gradient(90deg,#f0a35a,#e0549f,#7b4bd4)'></div><div class='pr2'><label>Minimum fade %<input type='number' min='0' max='100' placeholder='0' value='${P.fdmin}' oninput="pfSet('fdmin',this.value)"></label><label>Maximum fade %<input type='number' min='0' max='100' placeholder='100' value='${P.fdmax}' oninput="pfSet('fdmax',this.value)"></label></div>`)}
   ${G('blue','Blue %',`<div class='gbar' style='--g:linear-gradient(90deg,#2a5bd7,#4b8bff)'></div><div class='pr2'><label>Minimum blue %<input type='number' min='0' max='100' placeholder='0' value='${P.blmin}' oninput="pfSet('blmin',this.value)"></label><label>Maximum blue %<input type='number' min='0' max='100' placeholder='100' value='${P.blmax}' oninput="pfSet('blmax',this.value)"></label></div>`)}
   ${G('phase','Doppler phase',Object.keys(PHC).map(r=>`<label class='ck'><input type='checkbox' ${P.phase.includes(r)?'checked':''} onchange="pfTog('phase','${r}')"><i class='sw' style='--c:${PHC[r]}'></i>${r}</label>`).join(''))}
@@ -518,7 +568,36 @@ function instant(){const p=sum(invSel(),instBid);S.profit+=sum(invSel(),i=>i.mkt
 function deposit(){if(S.amt<=0)return;S.bal+=S.amt;toast('Deposited '+e2(S.amt)+' (demo)');render()}
 document.addEventListener('input',e=>{if(e.target.id==='ask'||e.target.id==='sp')sellCalc()});
 
+S.fav=new Set();
 render();
+
+const TH={dark:'#1d2028',noir:'#08090b',light:'#f4f4f4',green:'#0f9d84',neon:'#f0f',legacy:'#555',winter:'#f2b83b',dynamic:'#999'};
+let PREF={th:'winter',snow:true};try{Object.assign(PREF,JSON.parse(localStorage.getItem('sm-theme')))}catch(e){}
+const save=()=>{try{localStorage.setItem('sm-theme',JSON.stringify(PREF))}catch(e){}};
+let dyn,flakes=[],raf,ac,mt;
+function setTheme(t){PREF.th=t;save();const r=document.documentElement;r.dataset.th=t;clearInterval(dyn);r.style.removeProperty('--acc');
+ if(t==='dynamic'){let h=215;const f=()=>r.style.setProperty('--acc',`hsl(${h=(h+2)%360} 80% 55%)`);f();dyn=setInterval(f,500)}
+ $('#tg').innerHTML=Object.entries(TH).map(([k,c])=>`<button class='${k===t?'on':''}' onclick="event.stopPropagation();setTheme('${k}')"><i style='background:${c}'></i>${k[0].toUpperCase()+k.slice(1)}</button>`).join('');snow()}
+function setSnow(v){PREF.snow=v;save();snow()}
+function snow(){cancelAnimationFrame(raf);const c=$('#snow'),on=PREF.th==='winter'&&PREF.snow&&!matchMedia('(prefers-reduced-motion:reduce)').matches;$('#sn').checked=PREF.snow;c.style.display=on?'block':'none';if(!on)return;
+ const x=c.getContext('2d');if(!flakes.length)flakes=Array.from({length:90},()=>[Math.random(),Math.random(),Math.random()*1.8+.7]);
+ (function draw(){const W=c.width=innerWidth,H=c.height=innerHeight;x.fillStyle='#ffffffaa';for(const f of flakes){f[1]=(f[1]+f[2]*.0006)%1;x.beginPath();x.arc(f[0]*W+Math.sin(f[1]*20+f[2]*9)*12,f[1]*H,f[2],0,7);x.fill()}raf=requestAnimationFrame(draw)})()}
+/* Jingle Bells (1857, public domain), synthesised so no audio file is needed */
+function setMusic(v){clearInterval(mt);if(ac){ac.close();ac=null}if(!v)return;ac=new (window.AudioContext||window.webkitAudioContext)();
+ const N='E E E2 E E E2 E G C D E4 F F F F F E E E E D D E D2 G2'.split(' '),F={C:523,D:587,E:659,F:698,G:784};
+ const play=()=>{let t=ac.currentTime+.1;for(const n of N){const d=(+n[1]||1)*.24,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=F[n[0]];g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d}};
+ play();mt=setInterval(play,N.reduce((a,n)=>a+(+n[1]||1),0)*240+800)}
+document.addEventListener('click',e=>{if(!e.target.closest('#thw'))$('#th').classList.remove('open')});
+setTheme(PREF.th);
+
+function dd(){document.querySelectorAll('select:not([data-dd])').forEach(s=>{s.dataset.dd=1;const w=document.createElement('span'),b=document.createElement('button');w.className='dd';if(s.style.width)w.style.width=s.style.width;b.type='button';
+ const lab=()=>b.textContent=s.options[s.selectedIndex]?.text||'';lab();w.append(b);s.after(w);
+ b.onclick=e=>{e.stopPropagation();const open=$('.ddm');if(open){open.remove();if(open.owner===b)return}const m=document.createElement('div'),r=b.getBoundingClientRect();m.className='ddm';m.owner=b;
+  [...s.options].forEach((o,k)=>{const x=document.createElement('button');x.textContent=o.text;if(k===s.selectedIndex)x.className='on';x.onclick=ev=>{ev.stopPropagation();m.remove();s.selectedIndex=k;lab();s.dispatchEvent(new Event('change',{bubbles:true}))};m.append(x)});
+  document.body.append(m);m.style.minWidth=r.width+'px';m.style.left=Math.min(r.left,innerWidth-m.offsetWidth-8)+'px';m.style.top=(r.bottom+m.offsetHeight+8>innerHeight?Math.max(8,r.top-m.offsetHeight-4):r.bottom+4)+'px'}})}
+new MutationObserver(dd).observe(document.body,{childList:true,subtree:true});dd();
+document.addEventListener('click',()=>$('.ddm')?.remove());addEventListener('scroll',e=>{if(!e.target.closest?.('.ddm'))$('.ddm')?.remove()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('.ddm')?.remove();if(e.key==='/'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){const q=$('.srch input');if(q){e.preventDefault();q.focus()}}});
 </script>
 </body>
 </html>
