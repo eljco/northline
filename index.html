@@ -92,26 +92,6 @@ textarea{width:100%;min-height:54px;resize:vertical}
 .sl .stt{position:absolute;top:0;left:0;background:#ff9a3d;color:#000;font:700 9px var(--f1);font-style:normal;padding:1px 4px;border-bottom-right-radius:5px;z-index:2}
 .post{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:16px;margin-bottom:12px}
 
-/* mail theme */
-:root{--paper:#f3ecdc;--ink2:#1c2233;--red:#ff4d5e}
-header{position:sticky}
-header::after{content:'';position:absolute;left:0;right:0;bottom:-5px;height:5px;background:repeating-linear-gradient(-45deg,var(--acc) 0 14px,var(--paper) 14px 20px,var(--red) 20px 34px,var(--paper) 34px 40px)}
-.logo svg{width:32px;height:32px}
-.img{border:1px dashed #25376a;border-radius:2px;margin:4px 0 8px;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--rc,var(--acc)) 20%,transparent),transparent 70%),#080f1e}
-.it{border-radius:2px}.col,.box,.post{border-radius:2px}
-.it.sel{box-shadow:3px 3px 0 var(--acc)}
-button.p{border-radius:2px;box-shadow:0 2px 0 #183f9e}button.p:active{transform:translateY(2px);box-shadow:none}
-.post{position:relative;background:linear-gradient(180deg,#0d1730,#0a1224);padding-top:24px;overflow:hidden}
-.post::before{content:'';position:absolute;left:0;right:0;top:0;height:7px;background:repeating-linear-gradient(-45deg,var(--acc) 0 12px,var(--paper) 12px 18px,var(--red) 18px 30px,var(--paper) 30px 36px)}
-.pmk{flex:none;width:74px;height:74px;border:2px solid var(--red);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-10deg);color:var(--red);opacity:.8;text-align:center;line-height:1.15;position:relative;margin-right:46px}
-.pmk::before{content:'';position:absolute;inset:4px;border:1px dashed var(--red);border-radius:50%;opacity:.6}
-.pmk::after{content:'';position:absolute;left:100%;top:30%;width:44px;height:22px;background:repeating-linear-gradient(0deg,var(--red) 0 2px,transparent 2px 7px);opacity:.7}
-.pmk span{font-size:8px;letter-spacing:.1em;font-weight:700}.pmk b{font-size:10px;font-weight:700}
-.stampbox{width:54px;height:62px;border:2px dashed #30457a;background:#080f1e;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--mut);text-align:center;line-height:1.1}
-.pop::before{content:'';display:block;height:5px;margin:-14px -14px 12px;border-radius:0;background:repeating-linear-gradient(-45deg,var(--acc) 0 12px,var(--paper) 12px 18px,var(--red) 18px 30px,var(--paper) 30px 36px)}
-.dock{border-top:2px dashed #25376a}
-.bar b::before{content:'\2709';margin-right:8px;color:var(--acc)}
-
 .stk i{border-radius:2px}
 .adm{display:flex;flex-direction:column}
 .ar2{display:grid;grid-template-columns:minmax(200px,1.3fr) 132px minmax(160px,1.2fr) minmax(170px,1fr);gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
@@ -217,6 +197,38 @@ details.fg[open] summary .ic{transform:rotate(180deg)}.gb{margin-top:10px}
 .mi{width:84px;height:60px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#080f1e,color-mix(in srgb,var(--rc) 40%,#080f1e));border-radius:6px}.mi img{width:100%;height:100%;object-fit:contain}
 .mb{flex:1;min-width:0}.mb .pp b{font-size:15px}.mb .fl{margin:5px 0 0}.mb .pfv{margin-top:3px}
 @media(max-width:1000px){.dt{grid-template-columns:1fr}}
+
+/* refresh */
+:root{--bg:#15171c;--card:#1d2028;--raise:#272b36;--well:#181b22;--ink:#eef0f5;--mut:#949bab;--line:#2a2f3b;--acc:#237bff;--acc2:#1b3052;--good:#5ccb5f;--bad:#ff5252;--sh:0 1px 0 #ffffff08 inset,0 6px 18px #0004}
+body{background:radial-gradient(1200px 500px at 50% -150px,#222836,transparent),var(--bg)}
+header{background:#1b1e26ee;border:0;box-shadow:0 4px 20px #0005}main{max-width:1680px}
+nav button.on{background:radial-gradient(ellipse at bottom,#237bff38,transparent 70%)}
+button,input,select,textarea{border-radius:8px;transition:all .18s ease}button:hover{background:#323745;border-color:#3b4152}
+button.p{border-radius:8px;box-shadow:0 4px 14px #237bff45}button.p:hover{background:#4691ff}button:disabled{box-shadow:none}
+.box,.col,.post,.side,.pop,.cats,.kpis>div{border-radius:12px;border-color:#ffffff0a;box-shadow:var(--sh);background:linear-gradient(180deg,#20232c,#1b1e26)}
+.pgrid{grid-template-columns:repeat(auto-fill,minmax(214px,1fr));gap:12px}
+.pc{border-radius:12px;border-color:#ffffff0a;box-shadow:var(--sh);transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
+.pc:hover{transform:translateY(-4px);border-color:#ffffff22;box-shadow:0 14px 30px #0008}
+.pimg,.dimg{background:linear-gradient(180deg,#1d2028 10%,color-mix(in srgb,var(--rc) 42%,#1d2028))}
+.pimg>img{transition:transform .25s ease}.pc:hover .pimg>img{transform:scale(1.07)}
+.cats button.on,.seg button.on,.tabs2 button.on,.rg button.on,.wb button.on{background:#2e3442;border-color:#3d4557}
+.fl{height:5px;border-radius:5px;background:linear-gradient(90deg,#0b8a14 0 7%,#93c83d 7% 38%,#bd656b 38% 45%,#ff2a2a 45%)}
+.fl i{width:2px;top:-3px;height:11px;box-shadow:0 0 5px #000}
+.cw svg{border:0;border-radius:10px}
+.pop{width:300px;padding:16px}.pop::before{content:none}
+.pbar{background:repeating-linear-gradient(-45deg,#237bff 0 4px,#1a56b5 4px 8px);border-radius:6px;overflow:hidden}.pbar i{display:block;height:100%;background:#237bff;border-right:2px solid #1d2028}
+.um{position:relative}.av0{width:36px;height:36px;padding:0;border-radius:10px;background:linear-gradient(135deg,#237bff,#7b4bd4);font-weight:700}
+.menu{width:200px;padding:6px}.menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 12px}.menu button:hover{background:#ffffff10}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) 240px minmax(0,1fr);gap:14px;align-items:start}@media(max-width:1000px){.tr{grid-template-columns:1fr}}
+.side2{display:flex;flex-direction:column;gap:12px}.side2 .box{margin:0;padding:14px}
+.col{margin-bottom:12px}.offer{min-height:178px;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;align-content:start}
+.offer>p{grid-column:1/-1;text-align:center;color:var(--mut);margin:54px 0}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:6px;padding:0 10px 10px;max-height:520px;overflow:auto;scrollbar-width:thin}
+.t{position:relative;background:linear-gradient(180deg,#252935,#20232d);border-radius:8px;padding:8px;cursor:pointer;border:1px solid transparent;border-bottom:2px solid var(--rc);transition:all .18s}
+.t:hover{background:#2e3341;transform:translateY(-2px)}.t.sel{border-color:var(--acc);background:var(--acc2)}
+.t .img{border:0;background:radial-gradient(ellipse,color-mix(in srgb,var(--rc) 28%,transparent),transparent 70%);margin:0;aspect-ratio:4/3}
+.t small{display:block;color:var(--mut);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.t b{font-size:14px}.t .fl{margin:6px 0 0;height:3px}.t .fl i{height:9px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -225,7 +237,8 @@ details.fg[open] summary .ic{transform:rotate(180deg)}.gb{margin-top:10px}
   <nav id="nav"></nav><div class="sp"></div>
   <span class="mut st"><i class="dot"></i>Bots online</span>
   <div class="balw"><div class="bal" id="balb" onclick="togBal(event)"><span id="bal"></span><em>Funds <svg class='ic' viewBox='0 0 24 24' style='width:12px;height:12px'><path d='M6 9l6 6 6-6'/></svg></em></div>
-   <div class="pop" id="pop"><div class="lab">Available balance</div><div class="pbar"></div><div class="row"><span>Use to trade, bid and buy</span><b id="bal2"></b></div><div class="row"><span class="mut">Site profit (admin)</span><b id="profit" class="good"></b></div><button class="p" style="width:100%;margin-top:10px" onclick="tab('dep')">Deposit</button></div></div>
+   <div class="pop" id="pop"><div class="row mut"><span>Total balance</span><b id="tot"></b></div><div class="pbar"><i id="pfill"></i></div><div class="row"><span>Available<div class="mut">Use to trade, bid and buy</div></span><b id="bal2"></b></div><div class="row"><span>Listed for sale<div class="mut">Credited when sold, minus fee</div></span><b id="listed"></b></div><div class="row sum"><span class="mut">Site profit (admin)</span><b id="profit" class="good"></b></div><button class="p" style="width:100%;margin-top:10px" onclick="tab('dep')">Deposit</button></div></div>
+<div class="um"><button class="av0" aria-label="Account menu" onclick="event.stopPropagation();$('#um').classList.toggle('open')">Y</button><div class="pop menu" id="um"><button onclick="tab('dep')">Deposit</button><button onclick="tab('sell')">Sell items</button><button onclick="tab('p2p')">Market</button><button onclick="tab('forum')">Community</button><button onclick="tab('admin')">Pricing</button></div></div>
 </header>
 <main id="view"></main>
 <div id="toast"></div>
@@ -311,6 +324,7 @@ S.open={price:1,wear:1,float:1,stickers:1,rarity:1,fade:1,blue:1,phase:1,special
 function pfSet(k,v,full){S.pf[k]=v;full?render():p2pRender()}
 function pfTog(k,v){const a=S.pf[k],j=a.indexOf(v);j<0?a.push(v):a.splice(j,1);render()}
 function pfReset(){S.pf={q:'',min:'',max:'',wear:[],rar:[],phase:[],col:'any',charm:'',fdmin:'',fdmax:'',blmin:'',blmax:'',norare:0,fmin:'',fmax:'',sk:['','',''],sl:['any','any','any'],sticker:0,stt:0,cat:'All',sort:'deal',lt:'all'};render()}
+document.addEventListener('click',e=>{if(!e.target.closest('.um'))$('#um').classList.remove('open')});
 function togBal(e){e.stopPropagation();$('#pop').classList.toggle('open')}document.addEventListener('click',e=>{if(!e.target.closest('.balw'))$('#pop').classList.remove('open')});
 const ADM=[['botSell','Bot sell markup','Added on top of market when users take a skin from the bots.',2,15],['botBuy','Bot buy discount','Taken off market when bots buy a skin from users.',2,15],['instant','Instant sell margin','Your cut when a user sells for instant balance.',5,10],['p2pFee','P2P seller fee','Charged to the seller when a P2P sale completes.',2,10]];
 function admStep(k,d){const r=ADM.find(x=>x[0]===k);admSet(k,Math.round((S.cfg[k]+d)*2)/2)}
@@ -323,7 +337,7 @@ const tabs={bots:'Trade with Bots',p2p:'P2P Market',forum:'Community',sell:'Inst
 function tab(t){S.tab=t;S.sel.clear();S.selBot.clear();render()}
 function tog(set,id){set.has(id)?set.delete(id):set.add(id);render()}
 function render(){
- $('#bal').textContent=e2(S.bal);$('#bal2').textContent=e2(S.bal);$('#profit').textContent=e2(S.profit);
+ $('#bal').textContent=e2(S.bal);$('#bal2').textContent=e2(S.bal);{const L=sum(S.p2p.filter(x=>x.seller==='you'),x=>x.ask);$('#listed').textContent=e2(L);$('#tot').textContent=e2(S.bal+L);$('#pfill').style.width=(S.bal+L?S.bal/(S.bal+L)*100:0)+'%'}$('#um').classList.remove('open');$('#profit').textContent=e2(S.profit);
  $('#nav').innerHTML=Object.entries(tabs).map(([k,v])=>`<button class="${S.tab===k?'on':''}" onclick="tab('${k}')">${v}</button>`).join('');
  $('#view').innerHTML=V[S.tab]();CHI=(S.tab==='p2p'&&S.focus)?(S.p2p.find(x=>x.id===S.focus)||null):null;sellCalc();drawChart();updAdm();p2pRender();
 }
@@ -371,13 +385,18 @@ dep(){
  <div class="row"><span>You pay</span><b>${e2(S.amt+fee)}</b></div><button class="p" onclick="deposit()">Pay with ${n} (demo)</button></div>`},
 admin(){return `<div class="box"><h3>Pricing and margins</h3><p class="mut">Changes apply live across the whole site. Examples use a &euro;100 skin.</p><div class="adm">${ADM.map(([k,l,h,mn,mx])=>`<div class="ar2"><div><b>${l}</b><div class="mut">${h}</div></div><div class="ctl"><button onclick="admStep('${k}',-.5)">&minus;</button><input type="number" id="n_${k}" min="${mn}" max="${mx}" step=".5" oninput="admSet('${k}',this.value,1)" onchange="admSet('${k}',this.value)"><span>%</span><button onclick="admStep('${k}',.5)">+</button></div><input type="range" id="r_${k}" min="${mn}" max="${mx}" step=".5" oninput="admSet('${k}',this.value)"><div class="ex2" id="e_${k}"></div></div>`).join('')}</div></div>
  <div class="kpis"><div><span class="mut">Bot round-trip spread</span><b id="k1"></b></div><div><span class="mut">Swap &euro;100 for &euro;100 skin, user pays</span><b id="k2"></b></div><div><span class="mut">Your cut on &euro;100 instant sell</span><b id="k3"></b></div><div><span class="mut">Your cut on &euro;100 P2P sale</span><b id="k4"></b></div></div>`}};
+S.tf={min:'',max:'',wear:[]};
+function tfW(w){const a=S.tf.wear,j=a.indexOf(w);j<0?a.push(w):a.splice(j,1);render()}
 V.bots=function(){
- const give=sum(invSel(),botBid),get=sum(botSel(),botAsk),diff=get-give,after=S.bal-diff;
- const flt=(a,q,t,p)=>a.filter(i=>i.name.toLowerCase().includes(q.toLowerCase())).sort((x,y)=>t==='max'?p(y)-p(x):p(x)-p(y));
- const col=(t,tot,items,pf,set,sel,q,qk,sk,s2,ph)=>`<section class='col'><div class='bar'><b>${t}</b><span>${sel} selected &middot; ${e2(tot)}</span></div><div class='tools'><input type='text' placeholder='${ph}' value='${esc(q)}' onchange='S.${qk}=this.value;render()'><select onchange='S.${sk}=this.value;render()'><option value='max' ${s2==='max'?'selected':''}>Price: High</option><option value='min' ${s2==='min'?'selected':''}>Price: Low</option></select></div><div class='grid sm'>${items.map(i=>card(i,pf(i),set.has(i.id),`tog(${set===S.sel?'S.sel':'S.selBot'},${i.id})`)).join('')||'<p class="mut">No items</p>'}</div></section>`;
- const inv=flt(S.inv,S.q1,S.s1,botBid),bots=flt(S.bots,S.q2,S.s2,botAsk);
- return `<div class='trade'>${col('You offer',give,inv,botBid,S.sel,S.sel.size,S.q1,'q1','s1',S.s1,'Search in my inventory...')}${col('You get',get,bots,botAsk,S.selBot,S.selBot.size,S.q2,'q2','s2',S.s2,'Search bot stock...')}</div>
- <div class='dock'><div class='k'>You offer<b>${e2(give)}</b></div><div class='k'>You get<b>${e2(get)}</b></div><div class='k'>Balance after<b class='${after<0?'bad':''}'>${e2(after)}</b></div><div class='k'>Bots pay / charge<b>${100-S.cfg.botBuy}% / ${100+S.cfg.botSell}%</b></div><button class='p' style='padding:11px 28px' ${(!S.sel.size&&!S.selBot.size)||after<0?'disabled':''} onclick='botTrade()'>${after<0?'Not enough balance':'Trade items'}</button></div>`};
+ const F=S.tf,give=sum(invSel(),botBid),get=sum(botSel(),botAsk),after=S.bal-(get-give),off=!S.sel.size&&!S.selBot.size;
+ const tile=(i,p,set,v)=>`<div class='t ${S[set].has(i.id)?'sel':''}' style='--rc:${COL[i.r]}' title='${esc(i.name)}' onclick='tog(S.${set},${i.id})'><small>${wearOf(i)} ${floatOf(i).toFixed(3)}</small><div class='img'>${imgTag(i)}</div><small>${esc(i.name.replace(/\s\(\w+\)$/,''))}</small><b>${e2(v(i))}</b><div class='fl'><i style='left:${Math.min(98,floatOf(i)*100)}%'></i></div></div>`;
+ const col=(title,items,set,q,qk,sk,v,tot,chosen)=>{const L=items.filter(i=>i.name.toLowerCase().includes(S[qk].toLowerCase())&&rngOk(v(i),F.min,F.max)&&(!F.wear.length||F.wear.includes(wearOf(i)))).sort((a,b)=>S[sk]==='max'?v(b)-v(a):v(a)-v(b));
+ return `<div><section class='col'><div class='bar'><b>${title}</b><span>${e2(tot)}</span></div><div class='offer'>${chosen.map(i=>tile(i,0,set,v)).join('')||`<p>Pick items below to add them here</p>`}</div></section><section class='col'><div class='tools'><input type='text' placeholder='Search inventory...' value='${esc(S[qk])}' onchange='S.${qk}=this.value;render()'><select onchange='S.${sk}=this.value;render()'><option value='max' ${S[sk]==='max'?'selected':''}>Price: max</option><option value='min' ${S[sk]==='min'?'selected':''}>Price: min</option></select></div><div class='tg'>${L.map(i=>tile(i,0,set,v)).join('')||'<p class="mut">No items match.</p>'}</div></section></div>`};
+ return `<div class='tr'>${col('You offer',S.inv,'sel',S.q1,'q1','s1',botBid,give,invSel())}
+ <div class='side2'><button class='p' style='padding:15px;font-size:15px' ${off||after<0?'disabled':''} onclick='botTrade()'>${after<0?'Not enough balance':'Trade items'}</button>
+ <div class='box'><div class='row'><span class='mut'>Balance after</span><b class='${after<0?'bad':''}'>${e2(after)}</b></div></div>
+ <div class='box'><b>Price</b><div class='pr2' style='margin:8px 0 14px'>${['min','max'].map(k=>`<input type='number' min='0' placeholder='${k}' value='${F[k]}' onchange="S.tf.${k}=this.value;render()">`).join('')}</div><b>Exterior</b><div class='wb' style='margin:8px 0 14px'>${['FN','MW','FT','WW','BS'].map(w=>`<button class='${F.wear.includes(w)?'on':''}' onclick="tfW('${w}')">${w}</button>`).join('')}</div><button style='width:100%' onclick="S.tf={min:'',max:'',wear:[]};render()">Reset filters</button></div></div>
+ ${col('You get',S.bots,'selBot',S.q2,'q2','s2',botAsk,get,botSel())}</div>`};
 const CAT=['Karambit | Crimson Web','Butterfly Knife | Fade','M9 Bayonet | Doppler','Clan-Mystik (Holo) | Katowice 2014','Titan (Holo) | Katowice 2014','iBUYPOWER (Holo) | Katowice 2014',...MARKET.map(m=>m[0].replace(/ \(\w+\)$/,''))];
 const rcOf=n=>{const m=MARKET.find(x=>n.startsWith(x[0].replace(/ \(\w+\)$/,'')));return m?COL[m[2]]:/Karambit|Knife|Bayonet|Gloves|Wraps/.test(n)?'#ffd24a':/Holo|Foil|Gold/.test(n)?'#d32ee6':'#4b69ff'};
 const slot=(it,rm='')=>`<div class='sl ${it.any?'any':''}' title='${esc(it.n)}${rm?' (click to remove)':''}' style='--rc:${it.any?'#ffd24a':rcOf(it.n)}' ${rm?`onclick='${rm}'`:''}>${it.st?`<i class='stt'>ST</i>`:''}<div class='sli'>${it.any?`<span class='ph'>${esc(it.n)}</span>`:imgTag({name:it.n+(it.w?` (${it.w})`:'')})}</div><em>${it.any?'':(WEAR[it.w]||'')}</em></div>`;
@@ -438,14 +457,15 @@ function sellPanel(){const i=invSel()[0],f=floatOf(i),hasS=i.stk&&i.stk.length,m
  <div id='ls' style='display:none'>${ls.map((p,k)=>`<div class='row sum' style='margin-top:0'><b>${e2(p)}</b><span class='mut'>${mins[k]<60?mins[k]+' min':Math.round(mins[k]/60)+' h'} ago</span></div>`).join('')}</div></div></div>`}
 function setRange(x){RNG=x;drawChart()}
 function setSt(v){[['g','#sg'],['l','#ls'],['r','#rc']].forEach(([k,id])=>{const e=$(id);if(e)e.style.display=v===k?'':'none'});document.querySelectorAll('.tabs2 button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
-function drawChart(){const el=$('#cs');if(!el)return;const i=CHI||invSel()[0],n={'1M':30,'3M':90,'1Y':180,ALL:365}[RNG],{pts,vol}=series(i,n),W=540,lo=Math.min(...pts)*.98,hi=Math.max(...pts)*1.02,Y=v=>10+(1-(v-lo)/(hi-lo))*150,X=k=>k/(n-1)*W,last=pts[n-1];
- CH={pts,vol,n,Y,X,W};let g='';const bw=Math.max(1,W/n*.7);
- vol.forEach((v,k)=>g+=`<rect x='${(X(k)-bw/2).toFixed(1)}' y='${215-v*7}' width='${bw.toFixed(1)}' height='${v*7}' style='fill:var(--acc);opacity:.35'/>`);
- for(let k=1;k<n;k++)g+=`<line x1='${X(k-1).toFixed(1)}' y1='${Y(pts[k-1]).toFixed(1)}' x2='${X(k).toFixed(1)}' y2='${Y(pts[k]).toFixed(1)}' style='stroke:var(${pts[k]<pts[k-1]?'--bad':'--good'});stroke-width:2;stroke-linecap:round'/>`;
- [0,1,2,3].forEach(t=>{const v=lo+(hi-lo)*t/3;g+=`<text x='548' y='${Y(v)+4}' style='fill:var(--mut);font-size:11px'>${v.toFixed(2)}</text>`});
- g+=`<line x1='0' x2='${W}' y1='${Y(last)}' y2='${Y(last)}' style='stroke:var(--acc);stroke-dasharray:4 4'/><rect x='546' y='${Y(last)-9}' width='52' height='18' rx='3' style='fill:var(--acc)'/><text x='572' y='${Y(last)+4}' text-anchor='middle' style='fill:#fff;font-size:11px;font-weight:700'>${last.toFixed(2)}</text>`;
- g+=`<g id='hv' style='display:none'><line id='hl' y1='0' y2='215' style='stroke:var(--mut);stroke-dasharray:3 3'/><circle id='hc' r='4.5' style='fill:var(--ink)'/></g><rect width='${W}' height='220' style='fill:transparent' onpointermove='chartHover(event)' onpointerleave='chartOut()'/>`;
- el.innerHTML=g;$('#lh').innerHTML=`<span class='bad'>\u2193 ${e2(Math.min(...pts))}</span> &nbsp; <span class='good'>\u2191 ${e2(Math.max(...pts))}</span>`;
+function drawChart(){const el=$('#cs');if(!el)return;const i=CHI||invSel()[0],n={'1M':30,'3M':90,'1Y':180,ALL:365}[RNG],{pts,vol}=series(i,n),W=530,lo=Math.min(...pts)*.97,hi=Math.max(...pts)*1.03,Y=v=>12+(1-(v-lo)/(hi-lo))*170,X=k=>k/(n-1)*W,last=pts[n-1];
+ CH={pts,vol,n,Y,X,W};
+ let d='M0 '+Y(pts[0]).toFixed(1);for(let k=1;k<n;k++){const m=((X(k-1)+X(k))/2).toFixed(1);d+=`C${m} ${Y(pts[k-1]).toFixed(1)} ${m} ${Y(pts[k]).toFixed(1)} ${X(k).toFixed(1)} ${Y(pts[k]).toFixed(1)}`}
+ let g=`<defs><linearGradient id='ag' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#237bff' stop-opacity='.35'/><stop offset='1' stop-color='#237bff' stop-opacity='0'/></linearGradient></defs>`;
+ [0,1,2,3,4].forEach(t=>{const v=lo+(hi-lo)*t/4;g+=`<line x1='0' x2='${W}' y1='${Y(v)}' y2='${Y(v)}' stroke='#ffffff0d'/><text x='540' y='${Y(v)+3}' fill='#949bab' font-size='10'>€${v.toFixed(2)}</text>`});
+ [0,1,2,3,4].forEach(t=>{const k=Math.round((n-1)*(t+.5)/5);g+=`<text x='${X(k)}' y='208' text-anchor='middle' fill='#949bab' font-size='10'>${new Date(2026,11,17-(n-1-k)).toLocaleDateString('en',{month:'short',day:'numeric'})}</text>`});
+ g+=`<path d='${d}L${W} 190L0 190Z' fill='url(#ag)'/><path d='${d}' fill='none' stroke='#3d8bff' stroke-width='2' stroke-linejoin='round'/><rect x='534' y='${Y(last)-9}' width='62' height='18' rx='4' fill='#237bff'/><text x='565' y='${Y(last)+4}' text-anchor='middle' fill='#fff' font-size='10' font-weight='700'>€${last.toFixed(2)}</text>`;
+ g+=`<g id='hv' style='display:none'><line id='hl' y1='0' y2='190' stroke='#949bab' stroke-dasharray='3 3'/><circle id='hc' r='4.5' stroke='#fff' stroke-width='2'/></g><rect width='${W}' height='220' fill='transparent' onpointermove='chartHover(event)' onpointerleave='chartOut()'/>`;
+ el.innerHTML=g;$('#lh').innerHTML=`<span class='mut'>Low ${e2(Math.min(...pts))} &nbsp; High ${e2(Math.max(...pts))}</span>`;
  document.querySelectorAll('.rg button').forEach(b=>b.classList.toggle('on',b.dataset.r===RNG))}
 function chartHover(e){const b=$('#cs').getBoundingClientRect(),vx=(e.clientX-b.left)/b.width*600,k=Math.max(0,Math.min(CH.n-1,Math.round(vx/CH.W*(CH.n-1)))),p=CH.pts[k],d=k?p-CH.pts[k-1]:0,x=CH.X(k),y=CH.Y(p),up=d>=0;
  $('#hv').style.display='';$('#hl').setAttribute('x1',x);$('#hl').setAttribute('x2',x);$('#hc').setAttribute('cx',x);$('#hc').setAttribute('cy',y);$('#hc').style.fill=up?'var(--good)':'var(--bad)';
