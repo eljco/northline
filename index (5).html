@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SkinMail – CS2 Skin Trading</title>
+<meta name="claude:search" content="SkinMail is a prototype CS2 skin trading site. Trade skins with bots, buy and sell peer to peer, instantly sell skins for site balance, and deposit with crypto, PayPal or card. Dark marketplace look, similar to skin trading sites.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a101c;--card:#111a2b;--raise:#192640;--well:#0d1524;--ink:#e9ecf3;--mut:#8b93a7;--line:#22304d;--acc:#3d7bff;--acc2:#14306b;--onacc:#fff;--good:#3ddc97;--bad:#ff5a6a;--f1:'Inter',system-ui,sans-serif;--f2:'Inter',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:14px/1.45 var(--f2);min-height:100vh;background:var(--bg);-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;height:60px;padding:0 24px;background:#0a101cf2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px var(--f1);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.logo svg{width:30px;height:30px}.logo b{color:var(--acc);font-weight:700}
+nav{display:flex;height:100%;gap:4px}
+nav button{border:0;border-bottom:2px solid transparent;background:none;color:var(--mut);padding:0 12px;height:100%;border-radius:0;font-weight:500}
+nav button:hover{color:var(--ink);background:none}
+nav button.on{color:var(--ink);border-bottom-color:var(--acc)}
+.sp{flex:1}.st{display:flex;align-items:center;gap:7px;font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:var(--good)}
+.balw{position:relative}
+.bal{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:2px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
+.bal:hover{border-color:#34456b}.bal em{font-style:normal;color:var(--mut);font-weight:500;padding-left:10px;border-left:1px solid var(--line)}
+.pop{display:none;position:absolute;right:0;top:46px;width:290px;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:14px;box-shadow:0 18px 50px #000a;z-index:30}
+.pop.open{display:block}
+.pbar{height:6px;border-radius:2px;background:var(--acc);margin:8px 0 12px}
+button{font:500 13px var(--f2);cursor:pointer;border:1px solid var(--line);background:var(--raise);color:var(--ink);padding:8px 14px;border-radius:2px;transition:background .15s,border-color .15s}
+button:hover{border-color:#34456b}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:600}button.p:hover{background:#5b93ff;border-color:#5b93ff}
+button:disabled{opacity:.4;cursor:not-allowed}:focus-visible{outline:2px solid #7aa8ff;outline-offset:2px}
+main{max-width:1320px;margin:0 auto;padding:20px 24px 110px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px}
+.it{position:relative;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:10px 10px 11px;cursor:pointer;transition:border-color .12s,transform .12s;overflow:hidden}
+.it::before{content:'';position:absolute;inset:0 0 auto 0;height:2px;background:var(--rc);opacity:.8}
+.it:hover{border-color:#3a4d78;transform:translateY(-1px)}
+.it.sel{border-color:var(--acc);background:#12244a}
+.it .top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums;height:16px;padding-right:22px}
+.it .top b{color:#ff9a3d;font-weight:700}
+.img{aspect-ratio:4/3;position:relative;display:flex;align-items:center;justify-content:center;margin:4px 0 8px;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--rc,var(--acc)) 22%,transparent),transparent 70%)}
+.img img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px #0008)}
+.ph{font:700 15px/1.1 var(--f1);text-align:center;padding:8px;color:var(--rc,var(--mut));opacity:.55}
+.img.lg{max-width:300px;width:100%;aspect-ratio:1}
+.w{color:var(--mut);font-size:11.5px}
+.it h4,.nm h4{margin:0;font:600 13.5px var(--f1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm small{color:var(--mut);font-size:11.5px;display:block}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:8px}
+.pr span{font:700 16px var(--f1);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.dl{font:600 11px var(--f1);padding:2px 6px;border-radius:2px;background:var(--raise);color:var(--mut)}
+.ex{font-size:11.5px;color:var(--mut);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trade{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.col{background:var(--well);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;font-weight:600;background:var(--card);border-bottom:1px solid var(--line)}
+.bar span{font-variant-numeric:tabular-nums;color:var(--mut)}
+.tools{display:flex;gap:8px;padding:10px 12px}
+.col .grid.sm{padding:0 12px 12px}
+.grid.sm{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px;max-height:620px;overflow:auto;scrollbar-width:thin;scrollbar-color:#2a3a5c transparent}.grid.sm .it{padding:8px}.grid.sm .pr span{font-size:14px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#0d1524f5;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 24px calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap}
+.dock .k{display:flex;flex-direction:column;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}.dock .k b{font-size:16px;color:var(--ink);text-transform:none;letter-spacing:0;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.trade{grid-template-columns:1fr}header{flex-wrap:wrap;height:auto;padding:10px 14px;gap:10px}nav{order:5;width:100%;overflow-x:auto;height:42px}.st{display:none}main{padding:16px 14px 130px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:16px;margin-bottom:14px}
+.box h3{margin:0 0 6px;font:650 17px var(--f1);letter-spacing:-.01em}
+.mut{color:var(--mut);font-size:13px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}
+.sum{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.good{color:var(--good)}.bad{color:var(--bad)}
+input,select,textarea{background:var(--well);border:1px solid var(--line);color:var(--ink);border-radius:2px;padding:8px 10px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
+input[type=number]{width:112px}input[type=text]{flex:1;min-width:0}input[type=range]{width:100%;padding:0;accent-color:var(--acc)}input[type=checkbox]{width:auto;padding:0}
+textarea{width:100%;min-height:54px;resize:vertical}
+.pm{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.pm button.on{border-color:var(--acc);background:var(--acc2)}
+.note{position:absolute;top:10px;right:9px;width:20px;height:20px;background:var(--raise);color:var(--mut);display:flex;align-items:center;justify-content:center;border-radius:2px;z-index:2}.note:hover{color:var(--ink)}.note svg{width:12px;height:12px}
+.tip{display:none;position:absolute;top:24px;right:0;width:200px;background:#fff;color:#14161d;padding:8px;font-size:12px;border-radius:2px;z-index:5;text-align:left;font-weight:500}
+.note:hover .tip,.note:focus .tip{display:block}
+.stk{display:flex;gap:3px;align-items:center;margin-top:5px;font-size:11px}.stk i{width:14px;height:14px;background:var(--raise);border:1px solid #34456b;border-radius:50%}.stk b{color:var(--good);font-weight:600}
+.det{display:grid;grid-template-columns:260px 1fr 300px;gap:16px;align-items:start}@media(max-width:980px){.det{grid-template-columns:1fr}}
+.fl{position:relative;height:6px;margin:12px 0 6px;border-radius:2px;background:linear-gradient(90deg,#0a9a2a 0 7%,#8bd41f 7% 15%,#d8c21a 15% 38%,#ec8a2b 38% 45%,#ff2d3a 45%)}.fl i{position:absolute;top:-4px;width:3px;height:14px;background:#fff;border-radius:2px}
+.cw{position:relative}.cw svg{width:100%;display:block;background:var(--well);border:1px solid var(--line);border-radius:2px}
+.tt{position:absolute;pointer-events:none;display:none;background:var(--raise);border:1px solid var(--line);border-radius:2px;padding:7px 10px;font-size:12px;line-height:1.4;transform:translate(-50%,-125%);white-space:nowrap;z-index:3}
+.tabs2{display:flex;gap:6px;margin-bottom:12px}.tabs2 button{flex:1}.tabs2 button.on,.rg button.on{background:var(--acc2);border-color:var(--acc)}
+.cbar{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.rg{display:flex;gap:4px}.rg button{padding:5px 11px}
+.fw{display:grid;grid-template-columns:1fr 32px 1fr;gap:10px;align-items:stretch}@media(max-width:700px){.fw{grid-template-columns:1fr}.fw .ar{display:none}}.fw .side{background:var(--well);border:1px solid var(--line);border-radius:2px;padding:10px}.ar{display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:20px}
+.lab{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.ac{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}.ac .lk.on{border-color:var(--bad);color:var(--bad)}.rep{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+.av{width:30px;height:30px;border-radius:2px;background:var(--acc2);color:#bcd2ff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;margin-right:10px}
+#toast{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:#14161d;font-weight:600;padding:10px 16px;border-radius:2px;display:none;z-index:99}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sl{position:relative;aspect-ratio:1;background:var(--well);border:1px solid var(--line);border-bottom:2px solid var(--rc);border-radius:2px;display:flex;flex-direction:column;overflow:hidden}
+.sl.e{border:1px dashed #2a3a5c;background:transparent}.sl.any{background:#1d1a0e}
+.slots.edit .sl:not(.e){cursor:pointer}
+.sl .sli{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}.sl img{width:100%;height:100%;object-fit:contain;padding:4px}
+.sl .ph{font-size:11px;opacity:.8;padding:3px;line-height:1.1;word-break:break-word}
+.sl em{font:600 10px var(--f1);font-style:normal;text-align:center;background:#000a;padding:2px 1px;color:var(--mut);min-height:15px}
+.sl .stt{position:absolute;top:0;left:0;background:#ff9a3d;color:#000;font:700 9px var(--f1);font-style:normal;padding:1px 4px;border-bottom-right-radius:5px;z-index:2}
+.post{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:16px;margin-bottom:12px}
+
+/* mail theme */
+:root{--paper:#f3ecdc;--ink2:#1c2233;--red:#ff4d5e}
+header{position:sticky}
+header::after{content:'';position:absolute;left:0;right:0;bottom:-5px;height:5px;background:repeating-linear-gradient(-45deg,var(--acc) 0 14px,var(--paper) 14px 20px,var(--red) 20px 34px,var(--paper) 34px 40px)}
+.logo svg{width:32px;height:32px}
+.img{border:1px dashed #2f4272;border-radius:2px;margin:4px 0 8px;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--rc,var(--acc)) 20%,transparent),transparent 70%),#0d1524}
+.it{border-radius:2px}.col,.box,.post{border-radius:2px}
+.it.sel{box-shadow:3px 3px 0 var(--acc)}
+button.p{border-radius:2px;box-shadow:0 2px 0 #1a4bb8}button.p:active{transform:translateY(2px);box-shadow:none}
+.post{position:relative;background:linear-gradient(180deg,#131d31,#0f1829);padding-top:24px;overflow:hidden}
+.post::before{content:'';position:absolute;left:0;right:0;top:0;height:7px;background:repeating-linear-gradient(-45deg,var(--acc) 0 12px,var(--paper) 12px 18px,var(--red) 18px 30px,var(--paper) 30px 36px)}
+.pmk{flex:none;width:74px;height:74px;border:2px solid var(--red);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-10deg);color:var(--red);opacity:.8;text-align:center;line-height:1.15;position:relative;margin-right:46px}
+.pmk::before{content:'';position:absolute;inset:4px;border:1px dashed var(--red);border-radius:50%;opacity:.6}
+.pmk::after{content:'';position:absolute;left:100%;top:30%;width:44px;height:22px;background:repeating-linear-gradient(0deg,var(--red) 0 2px,transparent 2px 7px);opacity:.7}
+.pmk span{font-size:8px;letter-spacing:.1em;font-weight:700}.pmk b{font-size:10px;font-weight:700}
+.stampbox{width:54px;height:62px;border:2px dashed #3a4d78;background:#0d1524;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--mut);text-align:center;line-height:1.1}
+.pop::before{content:'';display:block;height:5px;margin:-14px -14px 12px;border-radius:0;background:repeating-linear-gradient(-45deg,var(--acc) 0 12px,var(--paper) 12px 18px,var(--red) 18px 30px,var(--paper) 30px 36px)}
+.dock{border-top:2px dashed #2f4272}
+.bar b::before{content:'\2709';margin-right:8px;color:var(--acc)}
+
+.stk i{border-radius:2px}
+.adm{display:flex;flex-direction:column}
+.ar2{display:grid;grid-template-columns:minmax(200px,1.3fr) 132px minmax(160px,1.2fr) minmax(170px,1fr);gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.ar2:first-child{border-top:0}
+.ctl{display:flex;align-items:stretch;border:1px solid var(--line);background:var(--well)}
+.ctl button{border:0;border-radius:0;background:var(--raise);width:32px;padding:0;font-size:16px}
+.ctl input{width:100%;border:0;border-radius:0;text-align:center;font-weight:600;padding:8px 0;min-width:0;-moz-appearance:textfield}
+.ctl input::-webkit-outer-spin-button,.ctl input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.ctl span{display:flex;align-items:center;padding:0 8px;color:var(--mut);border-left:1px solid var(--line)}
+input[type=range]{-webkit-appearance:none;appearance:none;height:4px;background:var(--line);border-radius:0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:20px;background:var(--acc);border:0;border-radius:0}
+input[type=range]::-moz-range-thumb{width:12px;height:20px;background:var(--acc);border:0;border-radius:0}
+.ex2{font-size:13px;color:var(--mut)}.ex2 b{color:var(--ink);font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.kpis>div{background:var(--well);border:1px solid var(--line);padding:12px 14px}.kpis b{display:block;font-size:20px;margin-top:2px;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.ar2{grid-template-columns:1fr 1fr}.ar2>div:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#"><svg viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="3" fill="#3d7bff"/><path d="M4 9l12 9 12-9" fill="none" stroke="#f3ecdc" stroke-width="2.4" stroke-linejoin="round"/><rect x="21" y="3" width="8" height="9" rx="1" fill="#ff4d5e" stroke="#f3ecdc" stroke-width="1.2"/></svg><span>Skin<b>Mail</b></span></a>
+  <nav id="nav"></nav><div class="sp"></div>
+  <span class="mut st"><i class="dot"></i>Bots online</span>
+  <div class="balw"><div class="bal" id="balb" onclick="togBal(event)"><span id="bal"></span><em>Funds &#9662;</em></div>
+   <div class="pop" id="pop"><div class="lab">Available balance</div><div class="pbar"></div><div class="row"><span>Use to trade, bid and buy</span><b id="bal2"></b></div><div class="row"><span class="mut">Site profit (admin)</span><b id="profit" class="good"></b></div><button class="p" style="width:100%;margin-top:10px" onclick="tab('dep')">Deposit</button></div></div>
+</header>
+<main id="view"></main>
+<div id="toast"></div>
+<script>
+const COL={Consumer:'#b0c3d9',Industrial:'#5e98d9','Mil-Spec':'#4b69ff',Restricted:'#8847ff',Classified:'#d32ee6',Covert:'#eb4b4b',Contraband:'#e4ae39'};
+const MARKET=[
+ ['AWP | Dragon Lore (FT)',5200,'Covert'],
+ ['AK-47 | Redline (FT)',24,'Classified'],
+ ['M4A4 | Howl (FT)',4100,'Contraband'],
+ ['AWP | Asiimov (FT)',38,'Covert'],
+ ['Tec-9 | Brother (FT)',1.4,'Restricted'],
+ ['Glock-18 | Fade (FN)',920,'Restricted'],
+ ['USP-S | Kill Confirmed (MW)',78,'Covert'],
+ ['Desert Eagle | Blaze (FN)',560,'Restricted'],
+ ['M4A1-S | Printstream (FT)',72,'Covert'],
+ ['AK-47 | Slate (FT)',2.3,'Restricted'],
+ ['SSG 08 | Dragonfire (FT)',14,'Covert'],
+ ['P250 | Sand Dune (FN)',0.08,'Consumer']];
+let uid=0;const mk=(m,o)=>({id:++uid,name:m[0],mkt:m[1],r:m[2],...o});
+const S={bal:50,profit:0,tab:'bots',sel:new Set(),selBot:new Set(),
+ cfg:{botSell:6,botBuy:5,instant:8,p2pFee:5},
+ inv:[MARKET[1],MARKET[4],MARKET[9],MARKET[3],MARKET[10]].map((m,i)=>mk(m,{stk:[['Katowice 2014 (Holo)','Titan (Holo)'],[],[],['Crown (Foil)'],[]][i]})),
+ bots:MARKET.map(m=>mk(m,{bot:1})),
+ p2p:[[MARKET[8],1.02],[MARKET[6],0.99],[MARKET[1],0.97],[MARKET[7],1.01],[MARKET[10],0.96]].map(([m,f],i)=>mk(m,{ask:+(m[1]*f).toFixed(2),seller:'user'+(2210+i*37),auc:i%2===1,bids:i%2?3:0,hi:i%2?'user'+(900+i):'',ends:['','6h','','2h',''][i],note:['','','RARE Katowice 2014 1 of 1 craft, clean placement','Low float, one owner',''][i],sp:[0,0,12,0,0][i],stk:i===2?['Katowice 2014 (Holo)']:[]})),
+ pm:'crypto',amt:25,focus:null,q1:'',q2:'',s1:'max',s2:'min',dh:[],dw:[],dn:'',fq:'',fs:'new',posts:[
+{id:901,u:'karambitking',t:'12 min ago',h:[{n:'Karambit | Crimson Web',w:'FN',st:1}],w:[{n:'Clan-Mystik (Holo) | Katowice 2014'}],note:'Clean ST counter, will add cash if needed. Message me after the offer.',likes:14,liked:0,open:0,rep:[['holofan','Would you take 2 Titan holos from Kato 14 instead?']]},
+{id:902,u:'awpdealer',t:'1 h ago',h:[{n:'AWP | Dragon Lore',w:'FT'}],w:[{n:'M4A4 | Howl',w:'FT'},{n:'Any Offers',any:1}],note:'Low float Lore, open to fair offers.',likes:9,liked:0,open:0,rep:[]},
+{id:903,u:'fadeguy',t:'3 h ago',h:[{n:'Glock-18 | Fade',w:'FN'},{n:'AK-47 | Redline',w:'FT'}],w:[{n:'M4A1-S | Printstream',w:'FT'}],note:'',likes:5,liked:0,open:0,rep:[['lowfloat','Redline float?']]},
+{id:904,u:'stickerhunter',t:'5 h ago',h:[{n:'400 EUR balance',any:1}],w:[{n:'Titan (Holo) | Katowice 2014'},{n:'iBUYPOWER (Holo) | Katowice 2014'}],note:'Paying above market for clean crafts.',likes:11,liked:0,open:0,rep:[]}]};
+const $=s=>document.querySelector(s),e2=n=>'€'+n.toFixed(2);
+const toast=t=>{const x=$('#toast');x.textContent=t;x.style.display='block';clearTimeout(x.t);x.t=setTimeout(()=>x.style.display='none',2200)};
+const botAsk=i=>+(i.mkt*(1+S.cfg.botSell/100)).toFixed(2);
+const botBid=i=>+(i.mkt*(1-S.cfg.botBuy/100)).toFixed(2);
+const instBid=i=>+(i.mkt*(1-S.cfg.instant/100)).toFixed(2);
+const IMG={};/* skin name -> data: URI image */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NOTE='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 3h16v14H9l-5 4z"/></svg>';
+const noteTag=i=>i.note?`<span class='note' tabindex='0' onclick='event.stopPropagation()'>${NOTE}<span class='tip'>${esc(i.note)}</span></span>`:'';
+const stkTag=i=>i.stk&&i.stk.length?`<div class='stk'>${i.stk.map(s=>`<i title='${esc(s)}'></i>`).join('')}${i.sp?' <b>+'+i.sp+'% SP</b>':''}</div>`:'';
+const REMOTE=true;/* true on your own site: loads Steam CDN art. The hosted preview blocks remote images. */
+const IMGURL={"AWP | Dragon Lore": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwiYbf_jdk4veqYaF7IfysCnWRxuF4j-B-Xxa_nBovp3Pdwtj9cC_GaAd0DZdwQu9fuhS4kNy0NePntVTbjYpCyyT_3CgY5i9j_a9cBkcCWUKV", "AK-47 | Redline": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiFO0POlPPNSI_-RHGavzedxuPUnFniykEtzsWWBzoyuIiifaAchDZUjTOZe4RC_w4buM-6z7wzbgokUyzK-0H08hRGDMA", "M4A4 | Howl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL8ypexwiFO0P_6afVSKP-EAm6extF6ueZhW2exwkl2tmTXwt39eCiUPQR2DMN4TOVetUK8xoLgM-K341eM2otDnC6okGoXufBz_TAB", "AWP | Asiimov": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwiYbf_jdk7uW-V6V-Kf2cGFidxOp_pewnF3nhxEt0sGnSzN76dH3GOg9xC8FyEORftRe-x9PuYurq71bW3d8UnjK-0H0YSTpMGQ", "Tec-9 | Brother": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLlm5W5wiVI0Oara_1SJ-WWHG6cze9JvOhuRz39xBsj4GmEyt-vIHjEbgJ2CsR2RONfu0K_lYXvZrjg4ADYg4wXzin42DQJsHgTPX1sbQ", "Glock-18 | Fade": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL2kpnj9h1a7s2oaaBoH_yaCW-Ej-8u5bZvHnq1w0Vz62TUzNj4eCiVblMmXMAkROJeskLpkdXjMrzksVTAy9US8PY25So", "USP-S | Kill Confirmed": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLkjYbf7itX6vytbbZSI-WsG3SA_uV_vO1WTCa9kxQ1vjiBpYPwJiPTcFB2Xpp5TO5cskG9lYCxZu_jsVCL3o4Xnij23ClO5ik9tegFA_It8qHJz1aWe-uc160", "Desert Eagle | Blaze": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL1m5fn8Sdk7vORbqhsLfWAMWuZxuZi_uI_TX6wxxkjsGXXnImsJ37COlUoWcByEOMOtxa5kdXmNu3htVPZjN1bjXKpkHLRfQU", "M4A1-S | Printstream": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyL8ypexwjFS4_ega6F_H_OGMWrEwL9lj_F7Rienhgk1tjyIpYPwJiPTcAAoCpsiEO5ZsUbpm9C2Zuni4VHW3o5EzSX62HxP7Sg96-hWVqYi_6TJz1aW0nxrkGs", "AK-47 | Slate": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiVI0POlPPNSMOKcCGKD0ud5vuBlcCW6khUz_W3Sytb4cCqTOFUpWJtzTOUD5hPsw9a0Yrnrs1SK3ooXzy6shilM5311o7FVYrIufmI", "SSG 08 | Dragonfire": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLijZGwpR1Y-s29e6M9eM-XHGaXzuBwufNscDqwmg0ijDGMnYftbyrFPVAoWcQjELQOuxO4k4e1N-nnsQfW2I5Mz3ivi3wb7Stj5ukAUKY7uvqAqS55_Pw", "P250 | Sand Dune": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLhzMOwwjFU0OGvZqBSLPmUBnPelesn5-RrSXDlwRhx5TjSwtmocCifPwQpDpshReBfsxPrk4DhNu3jshue1dy8VcXxuA"};
+const SP='https://community.akamai.steamstatic.com/economy/image/';let DB={};
+fetch('skin-images.json').then(r=>r.ok?r.json():{}).then(d=>{DB=d;const dl=document.createElement('datalist');dl.id='cat';dl.innerHTML=Object.keys(d).filter(k=>k.includes(' | ')).slice(0,20000).map(k=>`<option value="${esc(k)}">`).join('');document.body.appendChild(dl);render()}).catch(()=>{});
+function imgTag(i){const k=i.name.replace(/\s\((FN|MW|FT|WW|BS)\)$/,''),u=IMG[i.name]||(REMOTE&&(IMGURL[k]?IMGURL[k]+'/256fx256f':DB[k]?(DB[k].startsWith('http')?DB[k]:SP+DB[k])+'/256fx256f':''));return u?`<img src="${u}" alt="" loading="lazy" onerror="this.outerHTML='<span class=ph>${i.name.split(' | ')[0]}</span>'">`:`<span class='ph'>${i.name.split(' | ')[0]}</span>`}
+const card=(i,price,sel,click,extra='')=>{const m=i.name.match(/^(.*?) \| (.*?) \((\w+)\)$/)||[0,'',i.name,''],d=i.mkt?(price/i.mkt-1)*100:0,st=i.stk&&i.stk.length;return `<div class='it ${sel?'sel':''}' style='--rc:${COL[i.r]}' onclick='${click}'><div class='top'><span>${m[3]?m[3]+' / '+floatOf(i).toFixed(4):''}</span></div>${noteTag(i)}<div class='img'>${imgTag(i)}</div><div class='nm'><small>${m[1]}</small><h4>${m[2]}</h4></div>${stkTag(i)}<div class='pr'><span>${e2(price)}</span>${Math.abs(d)>.05?`<em class='dl' style='font-style:normal'>${d>0?'+':''}${d.toFixed(1)}%</em>`:''}</div><div class='ex'>${extra?extra.replace(/^ \u00b7 /,''):'Market '+e2(i.mkt)}</div></div>`};
+function togBal(e){e.stopPropagation();$('#pop').classList.toggle('open')}document.addEventListener('click',e=>{if(!e.target.closest('.balw'))$('#pop').classList.remove('open')});
+const ADM=[['botSell','Bot sell markup','Added on top of market when users take a skin from the bots.',2,15],['botBuy','Bot buy discount','Taken off market when bots buy a skin from users.',2,15],['instant','Instant sell margin','Your cut when a user sells for instant balance.',5,10],['p2pFee','P2P seller fee','Charged to the seller when a P2P sale completes.',2,10]];
+function admStep(k,d){const r=ADM.find(x=>x[0]===k);admSet(k,Math.round((S.cfg[k]+d)*2)/2)}
+function admSet(k,v,typing){const r=ADM.find(x=>x[0]===k);let n=parseFloat(v);if(isNaN(n))return;n=Math.min(r[4],Math.max(r[3],n));S.cfg[k]=n;updAdm(typing?k:'')}
+function updAdm(skip){if(!$('#k1'))return;const c=S.cfg,f=x=>'&euro;'+x.toFixed(2);
+ ADM.forEach(([k])=>{const n=$('#n_'+k),r=$('#r_'+k);if(skip!==k&&n)n.value=c[k];if(r)r.value=c[k]});
+ $('#e_botSell').innerHTML='User pays <b>'+f(100*(1+c.botSell/100))+'</b>';$('#e_botBuy').innerHTML='User gets <b>'+f(100*(1-c.botBuy/100))+'</b>';$('#e_instant').innerHTML='User gets <b>'+f(100*(1-c.instant/100))+'</b>';$('#e_p2pFee').innerHTML='Seller gets <b>'+f(100*(1-c.p2pFee/100))+'</b>';
+ $('#k1').textContent=(c.botSell+c.botBuy).toFixed(1)+'%';$('#k2').innerHTML=f(100*(1+c.botSell/100)-100*(1-c.botBuy/100));$('#k3').innerHTML=f(c.instant);$('#k4').innerHTML=f(c.p2pFee)}
+const tabs={bots:'Trade with Bots',p2p:'P2P Market',forum:'Community',sell:'Instant Sell',dep:'Deposit',admin:'Pricing / Margins'};
+function tab(t){S.tab=t;S.sel.clear();S.selBot.clear();render()}
+function tog(set,id){set.has(id)?set.delete(id):set.add(id);render()}
+function render(){
+ $('#bal').textContent=e2(S.bal);$('#bal2').textContent=e2(S.bal);$('#profit').textContent=e2(S.profit);
+ $('#nav').innerHTML=Object.entries(tabs).map(([k,v])=>`<button class="${S.tab===k?'on':''}" onclick="tab('${k}')">${v}</button>`).join('');
+ $('#view').innerHTML=V[S.tab]();sellCalc();drawChart();updAdm();
+}
+const invSel=()=>S.inv.filter(i=>S.sel.has(i.id)),botSel=()=>S.bots.filter(i=>S.selBot.has(i.id));
+const sum=(a,f)=>a.reduce((s,i)=>s+f(i),0);
+const V={
+p2p(){
+ return `<div class="box"><h3>Peer-to-peer listings</h3><p class="mut">Sellers set their own price. SkinMail takes ${S.cfg.p2pFee}% from the seller on completion. Buyers pay the listed price.</p></div>
+ ${focusPanel()}<div class="grid">${S.p2p.map(i=>card(i,i.ask,S.focus===i.id,`S.focus=${i.id};render()`,(i.auc?' · Auction · '+i.bids+' bids'+(i.ends?' · '+i.ends:''):' · Buy now')+' · '+i.seller)).join('')}</div>
+ <div class="box" style="margin-top:14px"><h3>List one of your skins</h3><p class="mut">Click an item, then set a price. Suggested: market ${''}price.</p>
+ <div class="grid">${S.inv.map(i=>card(i,i.mkt,S.sel.has(i.id),`S.sel.clear();tog(S.sel,${i.id})`)).join('')}</div>
+ ${invSel().length?sellPanel():''}</div>`},
+sell(){
+ const t=sum(invSel(),i=>i.mkt),pay=sum(invSel(),instBid);
+ return `<div class="box"><h3>Instant sell</h3><p class="mut">Get balance immediately at ${100-S.cfg.instant}% of market value. Convenience costs ${S.cfg.instant}%. Want full price? Use P2P.</p></div>
+ <div class="grid">${S.inv.map(i=>card(i,instBid(i),S.sel.has(i.id),`tog(S.sel,${i.id})`,' · mkt '+e2(i.mkt))).join('')||'<p class="mut">Nothing to sell.</p>'}</div>
+ <div class="box" style="margin-top:14px"><div class="row"><span>Market value</span><b>${e2(t)}</b></div><div class="row"><span>Instant payout</span><b class="good">${e2(pay)}</b></div>
+ <button class="p" ${S.sel.size?'':'disabled'} onclick="instant()">Sell for ${e2(pay)}</button></div>`},
+dep(){
+ const M={crypto:['Crypto (BTC/ETH/USDT)',1,'Network fee only'],paypal:['PayPal',5.5,'Processor fee passed through'],card:['Card',3.5,'Processor fee passed through']};
+ const [n,f]=M[S.pm].slice(0,2),fee=S.amt*f/100;
+ return `<div class="box"><h3>Deposit</h3><p class="mut">Fees shown are placeholders. Replace with your real processor rates. PayPal/card are the chargeback-heavy ones for skin sites, so you may want holds or limits on those.</p>
+ <div class="pm">${Object.entries(M).map(([k,v])=>`<button class="${S.pm===k?'on':''}" onclick="S.pm='${k}';render()">${v[0]}</button>`).join('')}</div>
+ <div class="row"><span>Amount</span><input type="number" min="1" id="amt" value="${S.amt}" oninput="S.amt=+this.value||0;render();document.getElementById('amt').focus()"></div>
+ <div class="row"><span>Processing fee (${f}%)</span><b>${e2(fee)}</b></div><div class="row sum"><span>Balance credited</span><b>${e2(S.amt)}</b></div>
+ <div class="row"><span>You pay</span><b>${e2(S.amt+fee)}</b></div><button class="p" onclick="deposit()">Pay with ${n} (demo)</button></div>`},
+admin(){return `<div class="box"><h3>Pricing and margins</h3><p class="mut">Changes apply live across the whole site. Examples use a &euro;100 skin.</p><div class="adm">${ADM.map(([k,l,h,mn,mx])=>`<div class="ar2"><div><b>${l}</b><div class="mut">${h}</div></div><div class="ctl"><button onclick="admStep('${k}',-.5)">&minus;</button><input type="number" id="n_${k}" min="${mn}" max="${mx}" step=".5" oninput="admSet('${k}',this.value,1)" onchange="admSet('${k}',this.value)"><span>%</span><button onclick="admStep('${k}',.5)">+</button></div><input type="range" id="r_${k}" min="${mn}" max="${mx}" step=".5" oninput="admSet('${k}',this.value)"><div class="ex2" id="e_${k}"></div></div>`).join('')}</div></div>
+ <div class="kpis"><div><span class="mut">Bot round-trip spread</span><b id="k1"></b></div><div><span class="mut">Swap &euro;100 for &euro;100 skin, user pays</span><b id="k2"></b></div><div><span class="mut">Your cut on &euro;100 instant sell</span><b id="k3"></b></div><div><span class="mut">Your cut on &euro;100 P2P sale</span><b id="k4"></b></div></div>`}};
+V.bots=function(){
+ const give=sum(invSel(),botBid),get=sum(botSel(),botAsk),diff=get-give,after=S.bal-diff;
+ const flt=(a,q,t,p)=>a.filter(i=>i.name.toLowerCase().includes(q.toLowerCase())).sort((x,y)=>t==='max'?p(y)-p(x):p(x)-p(y));
+ const col=(t,tot,items,pf,set,sel,q,qk,sk,s2,ph)=>`<section class='col'><div class='bar'><b>${t}</b><span>${sel} selected &middot; ${e2(tot)}</span></div><div class='tools'><input type='text' placeholder='${ph}' value='${esc(q)}' onchange='S.${qk}=this.value;render()'><select onchange='S.${sk}=this.value;render()'><option value='max' ${s2==='max'?'selected':''}>Price: High</option><option value='min' ${s2==='min'?'selected':''}>Price: Low</option></select></div><div class='grid sm'>${items.map(i=>card(i,pf(i),set.has(i.id),`tog(${set===S.sel?'S.sel':'S.selBot'},${i.id})`)).join('')||'<p class="mut">No items</p>'}</div></section>`;
+ const inv=flt(S.inv,S.q1,S.s1,botBid),bots=flt(S.bots,S.q2,S.s2,botAsk);
+ return `<div class='trade'>${col('You offer',give,inv,botBid,S.sel,S.sel.size,S.q1,'q1','s1',S.s1,'Search in my inventory...')}${col('You get',get,bots,botAsk,S.selBot,S.selBot.size,S.q2,'q2','s2',S.s2,'Search bot stock...')}</div>
+ <div class='dock'><div class='k'>You offer<b>${e2(give)}</b></div><div class='k'>You get<b>${e2(get)}</b></div><div class='k'>Balance after<b class='${after<0?'bad':''}'>${e2(after)}</b></div><div class='k'>Bots pay / charge<b>${100-S.cfg.botBuy}% / ${100+S.cfg.botSell}%</b></div><button class='p' style='padding:11px 28px' ${(!S.sel.size&&!S.selBot.size)||after<0?'disabled':''} onclick='botTrade()'>${after<0?'Not enough balance':'Trade items'}</button></div>`};
+const CAT=['Karambit | Crimson Web','Butterfly Knife | Fade','M9 Bayonet | Doppler','Clan-Mystik (Holo) | Katowice 2014','Titan (Holo) | Katowice 2014','iBUYPOWER (Holo) | Katowice 2014',...MARKET.map(m=>m[0].replace(/ \(\w+\)$/,''))];
+const rcOf=n=>{const m=MARKET.find(x=>n.startsWith(x[0].replace(/ \(\w+\)$/,'')));return m?COL[m[2]]:/Karambit|Knife|Bayonet|Gloves|Wraps/.test(n)?'#ffd24a':/Holo|Foil|Gold/.test(n)?'#d32ee6':'#4b69ff'};
+const slot=(it,rm='')=>`<div class='sl ${it.any?'any':''}' title='${esc(it.n)}${rm?' (click to remove)':''}' style='--rc:${it.any?'#ffd24a':rcOf(it.n)}' ${rm?`onclick='${rm}'`:''}>${it.st?`<i class='stt'>ST</i>`:''}<div class='sli'>${it.any?`<span class='ph'>${esc(it.n)}</span>`:imgTag({name:it.n+(it.w?` (${it.w})`:'')})}</div><em>${it.any?'':(WEAR[it.w]||'')}</em></div>`;
+const fill=a=>[0,1,2,3,4,5].map(j=>a[j]?slot(a[j]):`<div class='sl e'></div>`).join('');
+V.forum=function(){
+ const q=S.fq.toLowerCase(),L=S.posts.filter(p=>[...p.h,...p.w].map(x=>x.n).join(' ').concat(p.note).toLowerCase().includes(q)).sort((a,b)=>S.fs==='top'?b.likes-a.likes:b.id-a.id);
+ const bld=(k,label)=>`<div><div class='lab'>${label}</div><div class='slots edit' style='margin:6px 0 8px'>${[0,1,2,3,4,5].map(j=>S[k][j]?slot(S[k][j],`rmI("${k}",${j})`):`<div class='sl e'></div>`).join('')}</div>
+ <div class='row' style='gap:6px'><input type='text' list='cat' id='n${k}' placeholder='Item name...'><select id='w${k}'><option value=''>Wear</option><option>FN</option><option>MW</option><option>FT</option><option>WW</option><option>BS</option></select></div>
+ <div class='row' style='gap:6px'><label class='mut'><input type='checkbox' id='s${k}'> StatTrak</label><button onclick='addI("${k}")'>Add item</button></div>
+ <div class='ac' style='margin-top:4px'>${['Any Offers','Any Knife','Any Key'].map(a=>`<button onclick='addA("${k}","${a}")'>${a}</button>`).join('')}</div></div>`;
+ return `<div class='box'><h3>Trade board</h3><p class='mut'>Put up to 6 items on each side. Others can like, reply or send you an offer.</p>
+ <div class='two'>${bld('dh','I have')}${bld('dw','I want')}</div>
+ <textarea style='margin-top:10px' maxlength='300' placeholder='Notes: float, patterns, extra cash, who adds who...' oninput='S.dn=this.value'>${esc(S.dn)}</textarea>
+ <button class='p' style='margin-top:10px' onclick='postForum()'>Send letter</button></div>
+ <div class='row' style='gap:8px;margin-bottom:12px'><input type='text' placeholder='Search posts...' value='${esc(S.fq)}' onchange='S.fq=this.value;render()'><select onchange='S.fs=this.value;render()'><option value='new' ${S.fs==='new'?'selected':''}>Newest</option><option value='top' ${S.fs==='top'?'selected':''}>Most liked</option></select></div>
+ ${L.map(p=>`<div class='post'><div class='row'><span style='display:flex;align-items:center'><span class='av'>${esc(p.u[0].toUpperCase())}</span><b>${esc(p.u)}</b></span><div class='pmk'><span>SKINMAIL</span><b>${esc(p.t)}</b></div></div>
+ <div class='fw' style='margin-top:4px'><div><div class='lab'>Has</div><div class='slots' style='margin-top:6px'>${fill(p.h)}</div></div><div class='ar'>&#8644;</div><div><div class='lab'>Wants</div><div class='slots' style='margin-top:6px'>${fill(p.w)}</div></div></div>
+ ${p.note?`<p class='mut' style='margin:12px 0 0'>${esc(p.note)}</p>`:''}
+ <div class='ac'><button class='lk ${p.liked?'on':''}' onclick='likeP(${p.id})'>&#9829; ${p.likes}</button><button onclick='openP(${p.id})'>Replies ${p.rep.length}</button><button class='p' onclick='offerP(${p.id})'>Send offer</button></div>
+ ${p.open?`<div class='rep'>${p.rep.map(r=>`<div class='row' style='align-items:flex-start'><span><b>${esc(r[0])}</b> ${esc(r[1])}</span></div>`).join('')}<div class='row' style='gap:8px'><input type='text' id='r${p.id}' placeholder='Write a reply...'><button onclick='replyP(${p.id})'>Reply</button></div></div>`:''}</div>`).join('')||`<p class='mut'>No posts match.</p>`}`};
+function addI(k){const n=$('#n'+k).value.trim();if(!n)return toast('Type an item name');if(S[k].length>=6)return toast('Max 6 items per side');S[k].push({n:n.slice(0,60),w:$('#w'+k).value,st:$('#s'+k).checked?1:0});render()}
+function addA(k,a){if(S[k].length>=6)return toast('Max 6 items per side');S[k].push({n:a,any:1});render()}
+function rmI(k,j){S[k].splice(j,1);render()}
+function postForum(){if(!S.dh.length||!S.dw.length)return toast('Add at least one item on each side');S.posts.unshift({id:++uid,u:'you',t:'just now',h:S.dh.slice(),w:S.dw.slice(),note:S.dn.trim().slice(0,300),likes:0,liked:0,open:0,rep:[]});S.dh=[];S.dw=[];S.dn='';toast('Trade posted');render()}
+function likeP(id){const p=S.posts.find(x=>x.id===id);p.liked=!p.liked;p.likes+=p.liked?1:-1;render()}
+function openP(id){const p=S.posts.find(x=>x.id===id);p.open=!p.open;render()}
+function replyP(id){const p=S.posts.find(x=>x.id===id),v=$('#r'+id).value.trim();if(!v)return;p.rep.push(['you',v.slice(0,200)]);render()}
+function offerP(id){const p=S.posts.find(x=>x.id===id);toast(p.u==='you'?'This is your own post':'Offer sent to '+p.u+' (demo)')}
+function botTrade(){const g=sum(invSel(),botBid),r=sum(botSel(),botAsk),m=sum(botSel(),i=>i.mkt)-sum(invSel(),i=>i.mkt);
+ S.bal-=r-g;S.profit+=(sum(botSel(),botAsk)-sum(botSel(),i=>i.mkt))+(sum(invSel(),i=>i.mkt)-sum(invSel(),botBid));
+ const ids=S.sel,bids=S.selBot;S.inv=S.inv.filter(i=>!ids.has(i.id)).concat(botSel().map(i=>({...i,bot:0})));S.bots=S.bots.filter(i=>!bids.has(i.id)).concat(invSel().map(i=>({...i,bot:1})));
+ S.sel.clear();S.selBot.clear();toast('Trade offer sent and accepted (demo)');render()}
+function buyP2P(id){const i=S.p2p.find(x=>x.id===id);if(i.ask>S.bal)return toast('Not enough balance');
+ S.bal-=i.ask;S.profit+=i.ask*S.cfg.p2pFee/100;S.p2p=S.p2p.filter(x=>x.id!==id);S.focus=null;S.inv.push({...i,ask:undefined});toast('Bought '+i.name);render()}
+function list(){const i=invSel()[0],spv=+(($('#sp')||{}).value)||0,a=+((+$('#ask').value)*(1+spv/100)).toFixed(2);if(!(a>0))return;S.inv=S.inv.filter(x=>x.id!==i.id);const au=$('#lt').value==='auc';S.p2p.unshift({...i,ask:a,seller:'you',note:$('#desc').value.trim().slice(0,200),sp:spv,auc:au,bids:0,hi:'',ends:$('#dur').value});S.sel.clear();toast((au?'Auction started at ':'Listed for ')+e2(a));render()}
+function sellCalc(){const a=$('#ask');if(!a||!$('#fin'))return;const sp=$('#sp'),f=S.cfg.p2pFee/100,fin=(+a.value||0)*(1+(sp?+sp.value||0:0)/100);$('#fin').textContent=e2(fin);$('#fee').textContent='- '+e2(fin*f);$('#rcv').textContent=e2(fin*(1-f))}
+let CH={},RNG='1M';
+const WEAR={FN:'Factory New',MW:'Minimal Wear',FT:'Field-Tested',WW:'Well-Worn',BS:'Battle-Scarred'};
+function floatOf(i){const r=Math.abs(Math.sin(i.id*91.7)*43758.5453)%1,w=(i.name.match(/\((\w+)\)$/)||[])[1],R={FN:[0,.07],MW:[.07,.15],FT:[.15,.38],WW:[.38,.45],BS:[.45,1]}[w]||[0,1];return +(R[0]+r*(R[1]-R[0])).toFixed(9)}
+function series(i,n){const r=k=>Math.abs(Math.sin(i.id*12.9898+k*78.233)*43758.5453)%1;let v=i.mkt;const pts=[],vol=[];for(let k=0;k<n;k++){v=Math.max(i.mkt*.6,v*(1+(r(k)-.5)*.1)+(i.mkt-v)*.08);pts.push(v);vol.push(1+Math.floor(r(k+500)*6))}return{pts,vol}}
+function sellPanel(){const i=invSel()[0],f=floatOf(i),hasS=i.stk&&i.stk.length,m=i.name.match(/^(.*?) \| (.*?) \((\w+)\)$/)||['','',i.name,''],
+ r=k=>Math.abs(Math.sin(i.id*12.9898+k*78.233)*43758.5453)%1,
+ bo=[0,1,2,3,4].map(k=>[+(i.mkt*(1-.015*(k+1))).toFixed(2),1+Math.floor(r(k)*3)]),
+ ls=series(i,30).pts.slice(-8).reverse(),mins=[2,9,17,41,66,95,130,180];
+ return `<div class='sum'><div class='det'>
+ <div class='box' style='--rc:${COL[i.r]}'><h3>${m[1]} | ${m[2]}</h3><div class='mut'>${WEAR[m[3]]||''}</div><div class='img' style='margin-top:10px'>${imgTag(i)}</div>${stkTag(i)}<div class='fl'><i style='left:${(f*100).toFixed(2)}%'></i></div><div class='mut'>Float ${f}</div></div>
+ <div class='box'><h3>Buy orders</h3><div class='row mut'><span>Price</span><span>Quantity</span></div>${bo.map(([p,q])=>`<div class='row sum' style='margin-top:0'><span><b>${e2(p)}</b> <span class='mut'>${Math.round(p/i.mkt*100)}%</span></span><b>${q}</b></div>`).join('')}</div>
+ <div class='box'><h3>List this skin</h3>
+ <div class='row'><span>Type</span><span><select id='lt'><option value='fix'>Fixed price</option><option value='auc'>Auction</option></select> <select id='dur'><option>1h</option><option>6h</option><option>24h</option></select></span></div>
+ <div class='row'><span>Price (market ${e2(i.mkt)})</span><input type='number' step='0.01' id='ask' value='${i.mkt}'></div>
+ ${hasS?`<div class='row'><span>Sticker premium %</span><input type='number' step='1' min='0' id='sp' value='0'></div>`:''}
+ <p class='mut' style='margin:8px 0 4px'>Description (shows on a note icon)</p><textarea id='desc' maxlength='200' placeholder='e.g. RARE Katowice 2014 1 of 1 craft'></textarea>
+ <div class='row sum'><span>Listing price</span><b id='fin'></b></div><div class='row'><span>Fee (${S.cfg.p2pFee}%)</span><b id='fee'></b></div><div class='row'><span>You receive</span><b id='rcv' class='good'></b></div>
+ <button class='p' style='width:100%;margin-top:8px' onclick='list()'>List on P2P</button></div></div>
+ <div class='box'><div class='tabs2'><button class='on' data-v='g' onclick="setSt('g')">Sales graph</button><button data-v='l' onclick="setSt('l')">Latest sales</button></div>
+ <div id='sg'><div class='cw'><svg id='cs' viewBox='0 0 600 220'></svg><div id='tt' class='tt'></div></div>
+ <div class='cbar'><span id='lh'></span><span class='rg'>${['1M','3M','1Y','ALL'].map(x=>`<button data-r='${x}' onclick="setRange('${x}')">${x}</button>`).join('')}</span></div></div>
+ <div id='ls' style='display:none'>${ls.map((p,k)=>`<div class='row sum' style='margin-top:0'><b>${e2(p)}</b><span class='mut'>${mins[k]<60?mins[k]+' min':Math.round(mins[k]/60)+' h'} ago</span></div>`).join('')}</div></div></div>`}
+function setRange(x){RNG=x;drawChart()}
+function setSt(v){$('#sg').style.display=v==='g'?'':'none';$('#ls').style.display=v==='l'?'':'none';document.querySelectorAll('.tabs2 button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+function drawChart(){const el=$('#cs');if(!el)return;const i=invSel()[0],n={'1M':30,'3M':90,'1Y':180,ALL:365}[RNG],{pts,vol}=series(i,n),W=540,lo=Math.min(...pts)*.98,hi=Math.max(...pts)*1.02,Y=v=>10+(1-(v-lo)/(hi-lo))*150,X=k=>k/(n-1)*W,last=pts[n-1];
+ CH={pts,vol,n,Y,X,W};let g='';const bw=Math.max(1,W/n*.7);
+ vol.forEach((v,k)=>g+=`<rect x='${(X(k)-bw/2).toFixed(1)}' y='${215-v*7}' width='${bw.toFixed(1)}' height='${v*7}' style='fill:var(--acc);opacity:.35'/>`);
+ for(let k=1;k<n;k++)g+=`<line x1='${X(k-1).toFixed(1)}' y1='${Y(pts[k-1]).toFixed(1)}' x2='${X(k).toFixed(1)}' y2='${Y(pts[k]).toFixed(1)}' style='stroke:var(${pts[k]<pts[k-1]?'--bad':'--good'});stroke-width:2;stroke-linecap:round'/>`;
+ [0,1,2,3].forEach(t=>{const v=lo+(hi-lo)*t/3;g+=`<text x='548' y='${Y(v)+4}' style='fill:var(--mut);font-size:11px'>${v.toFixed(2)}</text>`});
+ g+=`<line x1='0' x2='${W}' y1='${Y(last)}' y2='${Y(last)}' style='stroke:var(--acc);stroke-dasharray:4 4'/><rect x='546' y='${Y(last)-9}' width='52' height='18' rx='3' style='fill:var(--acc)'/><text x='572' y='${Y(last)+4}' text-anchor='middle' style='fill:#fff;font-size:11px;font-weight:700'>${last.toFixed(2)}</text>`;
+ g+=`<g id='hv' style='display:none'><line id='hl' y1='0' y2='215' style='stroke:var(--mut);stroke-dasharray:3 3'/><circle id='hc' r='4.5' style='fill:var(--ink)'/></g><rect width='${W}' height='220' style='fill:transparent' onpointermove='chartHover(event)' onpointerleave='chartOut()'/>`;
+ el.innerHTML=g;$('#lh').innerHTML=`<span class='bad'>\u2193 ${e2(Math.min(...pts))}</span> &nbsp; <span class='good'>\u2191 ${e2(Math.max(...pts))}</span>`;
+ document.querySelectorAll('.rg button').forEach(b=>b.classList.toggle('on',b.dataset.r===RNG))}
+function chartHover(e){const b=$('#cs').getBoundingClientRect(),vx=(e.clientX-b.left)/b.width*600,k=Math.max(0,Math.min(CH.n-1,Math.round(vx/CH.W*(CH.n-1)))),p=CH.pts[k],d=k?p-CH.pts[k-1]:0,x=CH.X(k),y=CH.Y(p),up=d>=0;
+ $('#hv').style.display='';$('#hl').setAttribute('x1',x);$('#hl').setAttribute('x2',x);$('#hc').setAttribute('cx',x);$('#hc').setAttribute('cy',y);$('#hc').style.fill=up?'var(--good)':'var(--bad)';
+ const t=$('#tt'),dt=new Date(2026,11,16-(CH.n-1-k)).toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'});
+ t.style.display='block';t.style.left=(x/600*100)+'%';t.style.top=(y/220*100)+'%';
+ t.innerHTML=`<b class='${up?'good':'bad'}'>${e2(p)}</b><br>${CH.vol[k]} sold<br><span class='mut'>${dt}</span>`}
+function chartOut(){$('#hv').style.display='none';$('#tt').style.display='none'}
+function acc(n){document.documentElement.dataset.accent=n}
+function focusPanel(){const i=S.p2p.find(x=>x.id===S.focus);if(!i)return '';
+ const min=+(i.ask+Math.max(.5,i.ask*.03)).toFixed(2);
+ return `<div class="box"><div class="two"><div class="img lg" style="--rc:${COL[i.r]}">${imgTag(i)}</div><div><h3>${i.name}</h3><p class="mut">Seller ${i.seller} · market ${e2(i.mkt)}</p>${i.note?`<p><b>Seller note:</b> ${esc(i.note)}</p>`:''}${i.stk&&i.stk.length?`<p class='mut'>Stickers: ${i.stk.map(esc).join(', ')}${i.sp?' · +'+i.sp+'% SP':''}</p>`:''}${i.auc?`<div class="row"><span>Current bid</span><b>${e2(i.ask)}</b></div><div class="row"><span>Bids / ends in</span><b>${i.bids} / ${i.ends}</b></div><div class="row"><span>Your bid (min ${e2(min)})</span><input type="number" step="0.01" id="bid" value="${min}"></div><button class="p" onclick="bid(${i.id},${min})">Place bid</button> <button onclick="rival(${i.id})">Simulate rival bid</button> <button onclick="endAuc(${i.id})">End auction (demo)</button><p class="mut">${i.hi==='you'?'You are the highest bidder.':'Your bid is held from your balance and refunded if you are outbid.'}</p>`:`<div class="row"><span>Price</span><b>${e2(i.ask)}</b></div><button class="p" onclick="buyP2P(${i.id})">Buy now</button>`}</div></div></div>`}
+function bid(id,min){const i=S.p2p.find(x=>x.id===id),v=+$('#bid').value;if(i.seller==='you')return toast("Can't bid on your own listing");if(v<min)return toast('Minimum bid is '+e2(min));if(v>S.bal+(i.hi==='you'?i.ask:0))return toast('Not enough balance');if(i.hi==='you')S.bal+=i.ask;S.bal-=v;i.ask=v;i.bids++;i.hi='you';toast('Bid placed: '+e2(v));render()}
+function rival(id){const i=S.p2p.find(x=>x.id===id);if(i.hi==='you'){S.bal+=i.ask;toast('You were outbid, bid refunded')}i.ask=+(i.ask+Math.max(.5,i.ask*.03)).toFixed(2);i.hi='user'+(100+Math.floor(Math.random()*900));i.bids++;render()}
+function endAuc(id){const i=S.p2p.find(x=>x.id===id),f=S.cfg.p2pFee/100;S.p2p=S.p2p.filter(x=>x.id!==id);S.focus=null;
+ if(i.hi==='you'){S.profit+=i.ask*f;S.inv.push({...i});toast('You won '+i.name+' for '+e2(i.ask))}
+ else if(i.seller==='you'&&i.hi){S.bal+=i.ask*(1-f);S.profit+=i.ask*f;toast('Sold for '+e2(i.ask))}
+ else if(i.seller==='you'){S.inv.push({...i});toast('No bids, item returned')}
+ else toast('Sold to '+i.hi);render()}
+function instant(){const p=sum(invSel(),instBid);S.profit+=sum(invSel(),i=>i.mkt)-p;S.bal+=p;S.inv=S.inv.filter(i=>!S.sel.has(i.id));S.sel.clear();toast('Sold for '+e2(p));render()}
+function deposit(){if(S.amt<=0)return;S.bal+=S.amt;toast('Deposited '+e2(S.amt)+' (demo)');render()}
+document.addEventListener('input',e=>{if(e.target.id==='ask'||e.target.id==='sp')sellCalc()});
+
+render();
+</script>
+</body>
+</html>
