@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27mb%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23c3c9d4%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%238c94a3%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%2723%27%20y%3D%275.500%27%20width%3D%275.500%27%20height%3D%2725.500%27%20fill%3D%27%23343b48%27/%3E%3Crect%20x%3D%2723%27%20y%3D%275.500%27%20width%3D%271.500%27%20height%3D%2725.500%27%20fill%3D%27%234d5667%27/%3E%3Crect%20x%3D%2721.800%27%20y%3D%273.800%27%20width%3D%278%27%20height%3D%272.200%27%20rx%3D%27.5%27%20fill%3D%27%234d5667%27/%3E%3Cpath%20d%3D%27M9%2022.500Q19%2022.500%2022%2030.500%27%20fill%3D%27none%27%20stroke%3D%27%234d5667%27%20stroke-width%3D%271.800%27/%3E%3Crect%20x%3D%272.500%27%20y%3D%2720.200%27%20width%3D%2723%27%20height%3D%272.400%27%20rx%3D%27.6%27%20fill%3D%27%232a303a%27/%3E%3Cpath%20d%3D%27M2.500%2020.200V13.500a5.500%205.500%200%20015.500-5.500h12a5.500%205.500%200%20015.500%205.500v6.700z%27%20fill%3D%27url%28%23mb%29%27/%3E%3Cpath%20d%3D%27M2.500%2020.200V13.500A5.500%205.500%200%20018%208h1.800v12.200z%27%20fill%3D%27%237d8594%27/%3E%3Cpath%20d%3D%27M4.500%2012.500h3M4.500%2015h3%27%20stroke%3D%27%23c3c9d4%27%20stroke-width%3D%27.8%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M11%209h9%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.45%27%20stroke-width%3D%271.200%27%20stroke-linecap%3D%27round%27/%3E%3Crect%20x%3D%2711.500%27%20y%3D%2711.800%27%20width%3D%279.500%27%20height%3D%272%27%20rx%3D%271%27%20fill%3D%27%23e5484d%27/%3E%3Crect%20x%3D%2719%27%20y%3D%2711.800%27%20width%3D%272.600%27%20height%3D%275%27%20rx%3D%27.7%27%20fill%3D%27%23e5484d%27/%3E%3C/svg%3E">
 <title>SkinMail – CS2 Skin Trading</title>
 <meta name="claude:search" content="SkinMail is a prototype CS2 skin trading site. Trade skins with bots, buy and sell peer to peer, instantly sell skins for site balance, and deposit with crypto, PayPal or card. Dark marketplace look, similar to skin trading sites.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -313,11 +314,61 @@ body{background-image:radial-gradient(#ffffff07 1px,transparent 1px),radial-grad
 .prof{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.prof .av0{width:56px;height:56px;font-size:24px}.prof .chip{font-size:12px;padding:4px 10px;border-radius:20px;background:var(--raise);margin-right:5px}.prof .sp{flex:1}
 .edit{display:flex;gap:6px;margin-top:6px}.edit input{flex:1;width:100%}
 .shot{position:fixed;inset:0;z-index:70;background:#000e;display:flex;align-items:center;justify-content:center;cursor:zoom-out}.shot img{width:min(900px,92vw);max-height:86vh;object-fit:contain}
-</style>
+
+/* mobile */
+.ftog{display:none}.cats{overflow-x:auto!important;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.logo svg{filter:drop-shadow(0 2px 3px #0006)}
+@media(max-width:760px){
+ body{font-size:14px}main{padding:12px 10px 120px}
+ header{gap:6px 8px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top))}
+ header .logo span{font-size:16px}header .logo svg{width:26px;height:26px}
+ header>.sp{display:block;flex:1}header select{padding:6px 4px;font-size:12px}header .dd{display:none}
+ #balb{padding:6px 8px;font-size:13px}#balb em{display:none}.hb{width:32px;height:32px}.av0{width:32px;height:32px}
+ nav{height:40px;margin:0 -10px;padding:0 6px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{padding:0 11px;white-space:nowrap}
+ header .pop{position:fixed;left:8px;right:8px;top:calc(56px + env(safe-area-inset-top));width:auto;max-height:70vh;overflow:auto}
+ .mk{grid-template-columns:1fr}.side{display:none;position:static;max-height:none}.side.show{display:block}.ftog{display:inline-block}
+ .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .ph1{padding:9px 9px 6px}.ph1 b{font-size:12.5px}.pimg{height:118px}.pb{padding:9px;gap:7px}.pp b{font-size:15px}
+ .pp em{font-size:10.5px;padding:2px 5px}.bo,.pfv,.pft{font-size:10.5px}.acts{display:none}.ago{font-size:10px}.pimg .eye2{top:24px;padding:2px 7px;font-size:11px}
+ .mk .tools,.mk>div>.row,.bar{flex-wrap:wrap}
+ .modal{padding:0;align-items:stretch}.mbox{border-radius:0;min-height:100%;padding:10px}.mx{top:8px;right:8px;z-index:3}
+ .dt,.tr,.det,.two,.fw{grid-template-columns:1fr!important}.dt .box{padding:10px}.ml{max-height:260px}
+ .tr{gap:10px}.side2{order:-1}.side2 .box:nth-child(n+3){display:none}.tg{grid-template-columns:repeat(3,1fr);max-height:300px}.offer{min-height:120px;grid-template-columns:repeat(3,1fr)}
+ .cw svg{height:180px}.kpis{grid-template-columns:1fr 1fr}.prof{gap:10px}.prof .sp{flex-basis:100%}
+ .ddm{max-width:calc(100vw - 16px)}.shot img{width:96vw}table{display:block;overflow-x:auto}
+}
+@media(max-width:380px){.pgrid{grid-template-columns:1fr}.pimg{height:150px}}
+@supports(padding:max(0px)){main{padding-bottom:max(120px,env(safe-area-inset-bottom))}}
+/* watch eye sat under the image layer */
+.ago,.pimg .eye2,.acts,.pimg .note,.pimg .tag{z-index:4}.pimg .eye2{pointer-events:auto}.ago{pointer-events:none}
+
+/* trades like CSFloat mobile */
+.tt{display:flex;width:100%;margin-bottom:10px}.tt button{flex:1;padding:12px}.tt small{margin-left:6px;padding:1px 8px;border-radius:20px;background:var(--bg)}
+.accb{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;margin-bottom:12px}.accb b{font-size:16px}
+.btn-ok{background:#4b7a14;border-color:#4b7a14;color:#fff;display:inline-flex;gap:6px;align-items:center}.btn-ok:hover{background:#5a8f1a}
+.deal{margin-bottom:12px;border-radius:10px;overflow:hidden;background:var(--card)}
+.drow{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 0;border-left:3px solid var(--rc);background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 30%,var(--card)),var(--card) 40%)}
+.drow .im{width:84px;flex:none}.drow .im img{width:100%}.drow .nm{flex:1;min-width:0}.drow .nm span{display:block;color:var(--mut);font-size:13px}
+.xb{width:34px;height:34px;padding:0;border-radius:50%;background:#e5484d;border:0;color:#fff;font-size:17px}.warn{background:#e5484d;border:0;color:#fff;width:42px;height:38px}
+.vf{text-align:center;padding:4px;background:#2d4a22;font-variant-numeric:tabular-nums}
+.stp{display:grid;grid-template-columns:56px 1fr 40px 1fr 56px;align-items:center;gap:6px;padding:14px 12px 8px;text-align:center;font-size:12.5px;color:var(--mut)}
+.stp .av{width:56px;height:56px;border-radius:8px;background:var(--raise);display:grid;place-items:center;font-weight:700;font-size:20px;color:var(--ink)}
+.stp hr{border:0;border-top:2px solid var(--line);margin:0}.stp hr.on{border-color:var(--acc)}.stp .sp2{width:30px;height:30px;border:3px solid var(--acc);border-right-color:transparent;border-radius:50%;animation:spin 1s linear infinite}
+.stp .lab{grid-column:1/-1;display:flex;justify-content:space-between}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){
+ header{backdrop-filter:none}
+ header nav{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;margin:0;height:auto;z-index:25;order:0;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 2px max(6px,env(safe-area-inset-bottom))}
+ header nav button{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;height:auto;min-width:58px;padding:4px 6px;font-size:10.5px;border:0}
+ nav button .ic{width:22px;height:22px}header nav button.on{color:var(--acc);background:none}
+ main{padding-bottom:96px}.dock{bottom:calc(62px + env(safe-area-inset-bottom))}
+ .alert{position:sticky;top:56px;z-index:12;font-size:14px}
+ .mx{width:auto;height:40px;padding:0 16px;border-radius:8px!important;font-size:0;top:10px;right:auto;left:10px}.mx::after{content:'‹  Back';font-size:15px;color:var(--ink)}
+ .mbox{padding-top:60px}.stp{grid-template-columns:48px 1fr 34px 1fr 48px}.stp .av{width:48px;height:48px}.drow .im{width:66px}
+}</style>
 </head>
 <body>
 <header>
-  <a class="logo" href="#"><svg viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="3" fill="#2a5bd7"/><path d="M4 9l12 9 12-9" fill="none" stroke="#f3ecdc" stroke-width="2.4" stroke-linejoin="round"/><rect x="21" y="3" width="8" height="9" rx="1" fill="#ff4d5e" stroke="#f3ecdc" stroke-width="1.2"/></svg><span>Skin<b>Mail</b></span></a>
+  <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id='mb' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#c3c9d4'/><stop offset='1' stop-color='#8c94a3'/></linearGradient></defs><rect x='23' y='5.500' width='5.500' height='25.500' fill='#343b48'/><rect x='23' y='5.500' width='1.500' height='25.500' fill='#4d5667'/><rect x='21.800' y='3.800' width='8' height='2.200' rx='.5' fill='#4d5667'/><path d='M9 22.500Q19 22.500 22 30.500' fill='none' stroke='#4d5667' stroke-width='1.800'/><rect x='2.500' y='20.200' width='23' height='2.400' rx='.6' fill='#2a303a'/><path d='M2.500 20.200V13.500a5.500 5.500 0 015.500-5.500h12a5.500 5.500 0 015.500 5.500v6.700z' fill='url(#mb)'/><path d='M2.500 20.200V13.500A5.500 5.500 0 018 8h1.800v12.200z' fill='#7d8594'/><path d='M4.500 12.500h3M4.500 15h3' stroke='#c3c9d4' stroke-width='.8' stroke-linecap='round'/><path d='M11 9h9' stroke='#fff' stroke-opacity='.45' stroke-width='1.200' stroke-linecap='round'/><rect x='11.500' y='11.800' width='9.500' height='2' rx='1' fill='#e5484d'/><rect x='19' y='11.800' width='2.600' height='5' rx='.7' fill='#e5484d'/></svg><span>Skin<b>Mail</b></span></a>
   <nav id="nav"></nav><div class="sp"></div>
   <span class="mut st"><i class="dot"></i>Bots online</span>
   <div class="balw"><div class="bal" id="balb" onclick="togBal(event);this.classList.toggle('hide')"><span id="bal"></span><em>Funds <svg class='ic' viewBox='0 0 24 24' style='width:12px;height:12px'><path d='M6 9l6 6 6-6'/></svg></em></div>
@@ -429,7 +480,7 @@ function tab(t){S.tab=t;S.sel.clear();S.selBot.clear();render()}
 function tog(set,id){set.has(id)?set.delete(id):set.add(id);render()}
 function render(){
  $('#bal').textContent=e2(S.bal);$('#bal2').textContent=e2(S.bal);{const L=sum(S.p2p.filter(x=>x.seller==='you'),x=>x.ask);$('#listed').textContent=e2(L);$('#tot').textContent=e2(S.bal+L);$('#pfill').style.width=(S.bal+L?S.bal/(S.bal+L)*100:0)+'%'}$('#um').classList.remove('open');$('#profit').textContent=e2(S.profit);
- $('#nav').innerHTML=Object.entries(tabs).map(([k,v])=>`<button class="${S.tab===k?'on':''}" onclick="tab('${k}')">${v}</button>`).join('');
+ $('#nav').innerHTML=Object.entries(tabs).map(([k,v])=>`<button class="${S.tab===k?'on':''}" onclick="tab('${k}')"><svg class='ic' viewBox='0 0 24 24'>${NI[k]||''}</svg>${v}</button>`).join('');
  $('#view').innerHTML=V[S.tab]();CHI=(S.tab==='p2p'&&S.focus)?(S.p2p.find(x=>x.id===S.focus)||null):null;sellCalc();drawChart();updAdm();p2pRender();
 }
 const invSel=()=>S.inv.filter(i=>S.sel.has(i.id)),botSel=()=>S.bots.filter(i=>S.selBot.has(i.id));
@@ -438,7 +489,7 @@ const V={
 p2p(){const P=S.pf,W=['FN','MW','FT','WW','BS'];
  return `${S.focus?`<div class='modal' onclick='S.focus=null;render()'><div class='mbox' onclick='event.stopPropagation()'><button class='mx' onclick='S.focus=null;render()' aria-label='Close'>×</button>${focusPanel()}</div></div>`:''}
  <div class='cats'>${Object.keys(PT).map(c=>`<button class='${P.cat===c?'on':''}' onclick="catMenu(event,'${c}')">${c}</button>`).join('')}</div>
- <div class='mk'><aside class='side'>
+ <div class='mk'><aside class='side ${S.fo?"show":""}'>
   <div class='fg'><div class='srch'><svg class='ic' viewBox='0 0 24 24'><circle cx='10.5' cy='10.5' r='6'/><path d='M15.2 15.2l5.3 5.3'/></svg><input type='text' placeholder='Search items...' value='${esc(P.q)}' oninput="pfSet('q',this.value)"><kbd>/</kbd></div></div>
   ${G('price','Price',DU('min','max',6000,10)+`<div class='pr2'><label>From<input type='number' min='0' placeholder='0' value='${P.min}' oninput="pfSet('min',this.value)"></label><label>To<input type='number' min='0' placeholder='∞' value='${P.max}' oninput="pfSet('max',this.value)"></label></div>`)}
   ${G('wear','Wear',DU('fmin','fmax',1,0.01,'w')+`<div class='pr2'><label>Minimum<input type='number' step='0.01' min='0' max='1' placeholder='0' value='${P.fmin}' oninput="pfSet('fmin',this.value)"></label><label>Maximum<input type='number' step='0.01' min='0' max='1' placeholder='1' value='${P.fmax}' oninput="pfSet('fmax',this.value)"></label></div><div class='wb' style='margin-top:10px'>${W.map(w=>`<button class='${P.wear.includes(w)?'on':''}' onclick="pfTog('wear','${w}')">${w}</button>`).join('')}</div>`)}
@@ -453,7 +504,7 @@ p2p(){const P=S.pf,W=['FN','MW','FT','WW','BS'];
   ${G('listing','Listing',`<div class='seg full'>${[['all','All'],['fix','Buy now'],['auc','Auction']].map(([k,l])=>`<button class='${P.lt===k?'on':''}' onclick="pfSet('lt','${k}',1)">${l}</button>`).join('')}</div><div class='seg full' style='margin-top:8px'><button class='${P.norare?'':'on'}' onclick="pfSet('norare',0,1)">All</button><button class='${P.norare?'on':''}' onclick="pfSet('norare',1,1)">Exclude rare items</button></div>`)}
   ${G('special','Special',`<label class='ck'><input type='checkbox' ${P.stt?'checked':''} onchange="pfSet('stt',this.checked?1:0,1)">StatTrak&trade;</label>`)}
   <button class='rst' style='width:100%;margin-top:12px' onclick='pfReset()'>Reset all filters</button></aside>
- <div><div class='tb2'><span class='mut'><b id='p2pc'></b> listings</span><span class='sp'></span><button title='Auto refresh' onclick='autoR()'>Auto ${S.auto?'ON':'OFF'}</button><button title='Refresh' onclick='render()'>↻</button>
+ <div><div class='tb2'><span class='mut'><b id='p2pc'></b> listings</span><span class='sp'></span><button class='ftog' onclick='S.fo=!S.fo;render()'>Filters</button><button title='Auto refresh' onclick='autoR()'>Auto ${S.auto?'ON':'OFF'}</button><button title='Refresh' onclick='render()'>↻</button>
   <div class='seg'>${[['','All skins'],['combo','Sticker combos'],['uniq','Unique items']].map(([k,l])=>`<button class='${(P.view||'')===k?'on':''}' onclick="pfSet('view','${k}',1)">${l}</button>`).join('')}</div><div class='seg'>${[['all','All items'],['fix','Buy now'],['auc','Auctions']].map(([k,l])=>`<button class='${P.lt===k?'on':''}' onclick="pfSet('lt','${k}',1)">${l}</button>`).join('')}</div>
   <select onchange="pfSet('sort',this.value,1)">${[['deal','Best deals'],['low','Lowest price'],['high','Highest price'],['float','Lowest float'],['new','Newest'],['end','Ending soon']].map(([k,l])=>`<option value='${k}' ${P.sort===k?'selected':''}>${l}</option>`).join('')}</select></div>
   <div class='pgrid' id='p2pg'></div></div></div>
@@ -545,156 +596,4 @@ function sellPanel(){const i=invSel()[0],f=floatOf(i),hasS=i.stk&&i.stk.length,m
  <div class='row'><span>Price (market ${e2(i.mkt)})</span><input type='number' step='0.01' id='ask' value='${i.mkt}'></div>
  ${hasS?`<div class='row'><span>Sticker premium %</span><input type='number' step='1' min='0' id='sp' value='0'></div>`:''}
  <p class='mut' style='margin:8px 0 4px'>Description (shows on a note icon)</p><textarea id='desc' maxlength='200' placeholder='e.g. RARE Katowice 2014 1 of 1 craft'></textarea>
- <div class='row sum'><span>Listing price</span><b id='fin'></b></div><div class='row'><span>Fee (${S.cfg.p2pFee}%)</span><b id='fee'></b></div><div class='row'><span>You receive</span><b id='rcv' class='good'></b></div>
- <button class='p' style='width:100%;margin-top:8px' onclick='list()'>List on P2P</button></div></div>
- <div class='box'><div class='tabs2'><button class='on' data-v='g' onclick="setSt('g')">Sales graph</button><button data-v='l' onclick="setSt('l')">Latest sales</button></div>
- <div id='sg'><div class='cw'><svg id='cs' viewBox='0 0 600 220'></svg><div id='tt' class='tt'></div></div>
- <div class='cbar'><span id='lh'></span><span class='rg'>${['1M','3M','1Y','ALL'].map(x=>`<button data-r='${x}' onclick="setRange('${x}')">${x}</button>`).join('')}</span></div></div>
- <div id='ls' style='display:none'>${ls.map((p,k)=>`<div class='row sum' style='margin-top:0'><b>${e2(p)}</b><span class='mut'>${mins[k]<60?mins[k]+' min':Math.round(mins[k]/60)+' h'} ago</span></div>`).join('')}</div></div></div>`}
-function setRange(x){RNG=x;drawChart()}
-function setSt(v){[['g','#sg'],['l','#ls'],['r','#rc']].forEach(([k,id])=>{const e=$(id);if(e)e.style.display=v===k?'':'none'});document.querySelectorAll('.tabs2 button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
-function drawChart(){const el=$('#cs');if(!el)return;const i=CHI||invSel()[0],n={'1M':30,'3M':90,'1Y':180,ALL:365}[RNG],{pts,vol}=series(i,n),VW=el.clientWidth||600,W=VW-70,lo=Math.min(...pts)*.97,hi=Math.max(...pts)*1.03,Y=v=>12+(1-(v-lo)/(hi-lo))*170,X=k=>k/(n-1)*W,last=pts[n-1];
- el.setAttribute('viewBox',`0 0 ${VW} 220`);CH={pts,vol,n,Y,X,W,VW};
- let d='M0 '+Y(pts[0]).toFixed(1);for(let k=1;k<n;k++)d+=`L${X(k).toFixed(1)} ${Y(pts[k]).toFixed(1)}`;
- let g=`<defs><linearGradient id='ag' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#237bff' stop-opacity='.35'/><stop offset='1' stop-color='#237bff' stop-opacity='0'/></linearGradient></defs>`;
- [0,1,2,3,4].forEach(t=>{const v=lo+(hi-lo)*t/4;g+=`<line x1='0' x2='${W}' y1='${Y(v)}' y2='${Y(v)}' stroke='#ffffff0d'/><text x='${W+10}' y='${Y(v)+3}' fill='#949bab' font-size='10'>${e2(v)}</text>`});
- [0,1,2,3,4].forEach(t=>{const k=Math.round((n-1)*(t+.5)/5);g+=`<text x='${X(k)}' y='208' text-anchor='middle' fill='#949bab' font-size='10'>${new Date(2026,11,17-(n-1-k)).toLocaleDateString('en',{month:'short',day:'numeric'})}</text>`});
- vol.forEach((v,k)=>g+=`<rect x='${Math.max(0,X(k)-W/n*.35)}' y='${190-v*5}' width='${W/n*.7}' height='${v*5}' fill='#237bff' opacity='.22'/>`);
- g+=`<path d='${d}L${W} 190L0 190Z' fill='url(#ag)'/><path d='${d}' fill='none' stroke='#3d8bff' stroke-width='2' stroke-linejoin='round'/><rect x='${W+4}' y='${Y(last)-9}' width='62' height='18' rx='4' fill='#237bff'/><text x='${W+35}' y='${Y(last)+4}' text-anchor='middle' fill='#fff' font-size='10' font-weight='700'>${e2(last)}</text>`;
- g+=`<g id='hv' style='display:none'><line id='hl' y1='0' y2='190' stroke='#949bab' stroke-dasharray='3 3'/><circle id='hc' r='4.5' stroke='#fff' stroke-width='2'/></g><rect width='${W}' height='220' fill='transparent' onpointermove='chartHover(event)' onpointerleave='chartOut()'/>`;
- el.innerHTML=g;$('#lh').innerHTML=`<span class='mut'>Low ${e2(Math.min(...pts))} &nbsp; High ${e2(Math.max(...pts))}</span>`;
- document.querySelectorAll('.rg button').forEach(b=>b.classList.toggle('on',b.dataset.r===RNG))}
-function chartHover(e){const b=$('#cs').getBoundingClientRect(),vx=(e.clientX-b.left)/b.width*CH.VW,k=Math.max(0,Math.min(CH.n-1,Math.round(vx/CH.W*(CH.n-1)))),p=CH.pts[k],d=k?p-CH.pts[k-1]:0,x=CH.X(k),y=CH.Y(p),up=d>=0;
- $('#hv').style.display='';$('#hl').setAttribute('x1',x);$('#hl').setAttribute('x2',x);$('#hc').setAttribute('cx',x);$('#hc').setAttribute('cy',y);$('#hc').style.fill=up?'var(--good)':'var(--bad)';
- const t=$('#tt'),dt=new Date(2026,11,16-(CH.n-1-k)).toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'});
- t.style.display='block';t.style.left=(x/CH.VW*100)+'%';t.style.top=(y/220*100)+'%';
- t.innerHTML=`<b class='${up?'good':'bad'}'>${e2(p)}</b><br>${CH.vol[k]} sold<br><span class='mut'>${dt}</span>`}
-function chartOut(){$('#hv').style.display='none';$('#tt').style.display='none'}
-function acc(n){document.documentElement.dataset.accent=n}
-const hs=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
-const IC={eye:"<svg class='ic' viewBox='0 0 24 24'><path d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/></svg>",clock:"<svg class='ic' viewBox='0 0 24 24' style='color:var(--good)'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg>",ok:"<svg class='ic' viewBox='0 0 24 24' style='color:var(--good)'><path d='M4 12l5 5 11-11'/></svg>"};
-const skRowLg=i=>i.stk&&i.stk.length?`<div class='skrow lg'>${i.stk.map((n,j)=>`<span class='sk'>${skImg(n,58)}<span class='stt2'><b>Sticker | ${esc(n)}</b>Slot ${j+1}<br>Reference price: <b>${e2(skRef(n))}</b></span></span>`).join('')}</div>`:'';
-const miniRow=x=>{const f=floatOf(x),pc=(x.ask/x.mkt-1)*100;return `<div class='mr' onclick='S.focus=${x.id};render()' style='--rc:${COL[x.r]}'><div class='mi'><small>${ago(x)}</small>${imgTag(x)}</div><div class='mb'><div class='pp'><b>${e2(x.ask)}</b><em class='${pc<=0?'g':'r'}'>${pc<=0?'&minus;':'+'}${Math.abs(pc).toFixed(1)}%</em></div><div class='pfv'><span>${f.toFixed(4)}</span><span>${esc(x.seller)}</span></div><div class='fl'><i style='left:${Math.min(99,f*100).toFixed(1)}%'></i></div></div></div>`};
-function dtSimilar(id){const i=S.p2p.find(x=>x.id===id);S.pf.q=i.name.replace(/\s\((FN|MW|FT|WW|BS)\)$/,'').split(' | ')[0];S.focus=null;render()}
-function focusPanel(){const i=S.p2p.find(x=>x.id===S.focus);if(!i)return '';
- const m=i.name.match(/^(.*?) \| (.*?) \((\w+)\)$/)||[0,'',i.name,''],w=wearOf(i),f=floatOf(i),d=i.ask-i.mkt,pc=(i.ask/i.mkt-1)*100,h=hs(i.seller),
- min=+(i.ask+Math.max(.5,i.ask*.03)).toFixed(2),star=/Knife|Karambit|Bayonet|Gloves|Wraps/.test(m[1])?'\u2605 ':'',
- base=i.name.replace(/\s\((FN|MW|FT|WW|BS)\)$/,''),oth=S.p2p.filter(x=>x.id!==i.id&&x.name.replace(/\s\((FN|MW|FT|WW|BS)\)$/,'')===base).concat(S.p2p.filter(x=>x.id!==i.id&&x.name.replace(/\s\((FN|MW|FT|WW|BS)\)$/,'')!==base&&m[1]&&x.name.startsWith(m[1]+' |'))).slice(0,6),
- bo=[0,1,2,3,4].map(k=>[+(i.mkt*(1-.015*(k+1))).toFixed(2),1+(hs(i.name+k)%3)]),
- rec=S.p2p.filter(x=>x.id!==i.id).sort((a,b)=>a.ask/a.mkt-b.ask/b.mkt).slice(0,4),
- ls=series(i,30).pts.slice(-8).reverse(),mins=[2,9,17,41,66,95,130,180];
- return `<div class='dt'>
- <div class='dl1'>
-  <div class='box'><p style='margin:0 0 10px'>${esc(i.r)} ${esc(m[1]||'item')} finish${i.phase?', '+esc(i.phase):''}.</p>${colOf(i)?`<a class='lnk'>${esc(colOf(i))}</a>`:''}</div>
-  <div class='box slr'><span class='av'>${esc(i.seller[0].toUpperCase())}</span><span class='sx'>${IC.clock} ${2+h%8} min</span><span class='sx good'>${IC.ok} ${94+h%7}% <small>(${20+h%400})</small></span></div>
-  <div class='two2'><button onclick='dtSimilar(${i.id})'>Similar</button><button onclick="document.getElementById('dtchart').scrollIntoView({behavior:'smooth'})">Price history</button></div>
-  <div class='box'><div class='row'><b>Buy orders</b><button class='p' onclick="toast('Buy order created (demo)')">+ Create</button></div><div class='row mut' style='margin-top:6px'><span>Price</span><span>Quantity</span></div>${bo.map(([pr,q])=>`<div class='row sum' style='margin-top:0'><b>${e2(pr)}</b><span>${q}</span></div>`).join('')}</div>
- </div>
- <div class='dc box' style='--rc:${COL[i.r]}'>
-  <div class='dch'><div><h3>${esc(star+(m[1]?m[1]+' | '+m[2]:i.name))}</h3><span class='mut'>${WEAR[w]||''}${i.phase?' <i class="phz" style="--pc:'+PHC[i.phase]+'">'+i.phase+'</i>':''}${i.fade!=null?' <i class="phz" style="--pc:#e0549f">Fade '+i.fade+'%</i>':''}${i.blue!=null?' <i class="phz" style="--pc:#4b8bff">Blue '+i.blue+'%</i>':''}</span></div><button class='eye' title='People watching. Click to watch' onclick='fav(${i.id})'>${IC.eye} ${watchers(i)} ${S.fav.has(i.id)?'★':'☆'}</button></div>
-  <div class='dimg'>${imgTag(i)}${i.charm?`<span class='chm' style='right:14px;top:14px'>${skImg('Charm | '+i.charm,34)}</span><span class='stt2 rt' style='top:56px'><b>Charm | ${esc(i.charm)}</b>Reference price: <b>${e2(CHP[i.charm]||3)}</b></span>`:''}${skRowLg(i)}</div>
-  <div class='dinfo'><div class='pp'><b class='ptip' style='font-size:26px'>${e2(i.ask)}<span class='ptt'><span><i>Base price</i><b>${e2(i.mkt)}</b></span><span><i>Item factor</i><b class='${d<=0?'good':'bad'}'>${d<=0?'':'+'}${e2(d)}</b></span><span class='fin'><i>Final price</i><b>${e2(i.ask)}</b></span><small>Powered by SkinMail Appraiser</small></span></b><em class='${d<=0?'g':'r'}'>${diff(i)}</em></div>
-  <div class='fl' style='margin:12px 0 6px'><i style='left:${Math.min(99,f*100).toFixed(2)}%'></i></div><div class='pfv'><span>${f.toFixed(9)} <small>(#${1+hs(i.name+i.id)%900})</small></span><span>${esc(i.seller)}</span></div>
-  ${i.auc?`<div class='row' style='margin-top:12px'><span class='mut'>Current bid</span><b>${e2(i.ask)}</b></div><div class='row'><span class='mut'>Bids / ends in</span><b>${i.bids} / ${i.ends}</b></div><div class='dact'><input type='number' step='0.01' id='bid' value='${min}'><button class='p' onclick='bid(${i.id},${min})'>Place bid (min ${e2(min)})</button></div><div class='dact'><button onclick='rival(${i.id})'>Simulate rival bid</button><button onclick='endAuc(${i.id})'>End auction (demo)</button></div><p class='mut' style='margin:8px 0 0'>${i.hi==='you'?'You are the highest bidder.':'Your bid is held from your balance and refunded if you are outbid.'}</p>`
-  :`<div class='dact tri'><button class='p' onclick='buyP2P(${i.id})'>Buy now</button><button onclick="toast('Offer sent to ${esc(i.seller)} (demo)')">Bargain</button><button onclick="addCart(${i.id})"><svg class='ic' viewBox='0 0 24 24'><path d='M3 4h3l2 11h11l2-8H7'/><circle cx='10' cy='20' r='1'/><circle cx='18' cy='20' r='1'/></svg> Add to cart</button></div>`}</div>
- </div>
- <div class='dr'><div class='box'><b>Price comparison</b><div class='row sum' style='margin-top:8px'><span class='mut'>This listing</span><b>${e2(i.ask)}</b></div><div class='row sum'><span class='mut'>Market reference</span><b>${e2(i.mkt)}</b></div><div class='row sum'><span class='mut'>From our bots</span><b>${e2(botAsk(i))}</b></div><div class='row sum'><span class='mut'>Instant sell</span><b class='good'>${e2(instBid(i))}</b></div><div class='row sum'><span class='mut'>Listings of this item</span><b>${1+S.p2p.filter(x=>x.id!==i.id&&x.name===i.name).length}</b></div></div>
-  <h4 style='margin:4px 0 0;font-size:13px'>Other listings</h4><div class='ml'>${oth.map(miniRow).join('')||'<p class="mut">No other listings of this item.</p>'}</div></div>
-  <div class='box dbt' id='dtchart'><div class='tabs2'><button class='on' data-v='g' onclick="setSt('g')">Sales graph</button><button data-v='l' onclick="setSt('l')">Latest sales</button><button data-v='r' onclick="setSt('r')">Recommendations</button></div>
-  <div id='sg'><div class='cw'><svg id='cs' viewBox='0 0 600 220'></svg><div id='tt' class='tt'></div></div><div class='cbar'><span id='lh'></span><span class='rg'>${['1M','3M','1Y','ALL'].map(x=>`<button data-r='${x}' onclick="setRange('${x}')">${x}</button>`).join('')}</span></div></div>
-  <div id='ls' style='display:none'>${ls.map((pp,k)=>`<div class='row sum' style='margin-top:0'><b>${e2(pp)}</b><span class='mut'>${mins[k]<60?mins[k]+' min':Math.round(mins[k]/60)+' h'} ago</span></div>`).join('')}</div>
-  <div id='rc' style='display:none'><div class='pgrid'>${rec.map(pcard).join('')}</div></div></div>
- </div>`}
-function bid(id,min){const i=S.p2p.find(x=>x.id===id),v=+$('#bid').value;if(i.seller==='you')return toast("Can't bid on your own listing");if(v<min)return toast('Minimum bid is '+e2(min));if(v>S.bal+(i.hi==='you'?i.ask:0))return toast('Not enough balance');if(i.hi==='you')S.bal+=i.ask;S.bal-=v;i.ask=v;i.bids++;i.hi='you';toast('Bid placed: '+e2(v));render()}
-function rival(id){const i=S.p2p.find(x=>x.id===id);if(i.hi==='you'){S.bal+=i.ask;toast('You were outbid, bid refunded')}i.ask=+(i.ask+Math.max(.5,i.ask*.03)).toFixed(2);i.hi='user'+(100+Math.floor(Math.random()*900));i.bids++;render()}
-function endAuc(id){const i=S.p2p.find(x=>x.id===id),f=S.cfg.p2pFee/100;S.p2p=S.p2p.filter(x=>x.id!==id);S.focus=null;
- if(i.hi==='you'){S.profit+=i.ask*f;S.inv.push({...i});toast('You won '+i.name+' for '+e2(i.ask))}
- else if(i.seller==='you'&&i.hi){S.bal+=i.ask*(1-f);S.profit+=i.ask*f;toast('Sold for '+e2(i.ask))}
- else if(i.seller==='you'){S.inv.push({...i});toast('No bids, item returned')}
- else toast('Sold to '+i.hi);render()}
-function instant(){const p=sum(invSel(),instBid);S.profit+=sum(invSel(),i=>i.mkt)-p;S.bal+=p;S.inv=S.inv.filter(i=>!S.sel.has(i.id));S.sel.clear();toast('Sold for '+e2(p));render()}
-function deposit(){if(S.amt<=0)return;S.bal+=S.amt;toast('Deposited '+e2(S.amt)+' (demo)');render()}
-document.addEventListener('input',e=>{if(e.target.id==='ask'||e.target.id==='sp')sellCalc()});
-
-
-const CLR={Red:'#e5484d',Orange:'#f5841f',Yellow:'#f2c230',Green:'#30b060',Blue:'#2f7bff',Purple:'#8b5cf6',Pink:'#e0499a',White:'#eee',Black:'#222'};
-const colour=i=>[[/Redline|Crimson|Howl|Kill Conf/,'Red'],[/Blaze|Tiger|Fire/,'Orange'],[/Dragon Lore|Sand|Gold/,'Yellow'],[/Hedge|Emerald/,'Green'],[/Sapphire|Case Hard|Doppler/,'Blue'],[/Medusa|Slate/,'Black'],[/Fade/,'Purple'],[/Asiimov|Printstream/,'White']].find(x=>x[0].test(i.name))?.[1]||'';
-const watchers=i=>hs(i.name+i.id)%40+(S.fav.has(i.id)?1:0);
-S.cart=new Set();S.log=[];
-const PEND=[['Sat, Dec 19',1.4],['Sun, Dec 20',1.34],['Mon, Dec 21',1.83],['Awaiting trade',2.42]];
-function addCart(id){S.cart.add(id);render();toast('Added to cart')}
-function buyCart(){[...S.cart].forEach(id=>{const i=S.p2p.find(x=>x.id===id);if(i&&i.ask<=S.bal){S.log.unshift('Bought '+i.name+' for '+e2(i.ask));S.cart.delete(id);buyP2P(id)}});render()}
-function hp(k){const el=$('#p_'+k),open=el.classList.contains('open');document.querySelectorAll('.pop').forEach(x=>x.classList.remove('open'));if(!open)el.classList.add('open')}
-function chrome(){const C=S.p2p.filter(i=>S.cart.has(i.id));
- $('#n_cart').textContent=C.length||'';$('#n_bell').textContent=S.log.length||'';$('#nt').textContent=S.log.length||'';
- $('#p_cart').innerHTML=C.length?C.map(i=>`<div class='row'><span>${esc(i.name)}</span><b>${e2(i.ask)}</b></div>`).join('')+`<button onclick='buyCart()'>Buy all · ${e2(sum(C,i=>i.ask))}</button>`:`<p class='mut'>Your cart is empty.</p>`;
- $('#p_bell').innerHTML=S.log.slice(0,5).map(t=>`<div class='row'>${esc(t)}</div>`).join('')||`<p class='mut'>No notifications.</p>`;
- $('#sales').innerHTML=`<div class='row sum'><span>Sales <span class='mut'>(sample)</span></span><b>${e2(sum(PEND,x=>x[1]))}</b></div>`+PEND.map(([d,v])=>`<div class='tl'><span>${d}</span><span>${e2(v)}</span></div>`).join('')}
-function catMenu(ev,c){ev.stopPropagation();$('.ddm')?.remove();if(c==='All'){S.pf.q='';return pfSet('cat',c,1)}
- const r=ev.currentTarget.getBoundingClientRect(),m=document.createElement('div');m.className='ddm';
- const names=[...new Set(S.p2p.filter(i=>PT[c].test(i.name)).map(i=>i.name.split(' | ')[0]))];
- for(const n of ['All '+c,...names]){const b=document.createElement('button');b.textContent=n;b.onclick=()=>{S.pf.cat=c;S.pf.q=n.startsWith('All ')?'':n;m.remove();render()};m.append(b)}
- document.body.append(m);m.style.left=Math.min(r.left,innerWidth-200)+'px';m.style.top=r.bottom+4+'px'}
-const box=(t,h)=>`<div class='box'><h3>${t}</h3>${h}</div>`,rows=(a,none)=>a.map(x=>`<div class='row sum'>${x}</div>`).join('')||`<p class='mut'>${none}</p>`;
-const grid=(a,none)=>a.length?`<div class='pgrid'>${a.map(pcard).join('')}</div>`:`<p class='mut'>${none}</p>`;
-const modalFor=()=>S.focus?`<div class='modal' onclick='S.focus=null;render()'><div class='mbox' onclick='event.stopPropagation()'><button class='mx' onclick='S.focus=null;render()'>×</button>${focusPanel()}</div></div>`:'';
-Object.assign(V,{
- profile:()=>box('Profile',rows([`<span>Balance</span><b>${e2(S.bal)}</b>`,`<span>Items owned</span><b>${S.inv.length}</b>`,`<span>Watching</span><b>${S.fav.size}</b>`])),
- withdraw:()=>box('Withdraw',`<p class='mut'>Demo only, no money moves.</p><input type='number' id='wda' min='1' placeholder='Amount in EUR'> <button class='p' onclick="const v=+$('#wda').value;if(v>0&&v<=S.bal){S.bal-=v;S.log.unshift('Withdrew '+e2(v));render()}else toast('Enter an amount within your balance')">Withdraw</button>`),
- trades:()=>box('Trades',rows(S.log.map(esc),'No trades yet.')),
- stall:()=>modalFor()+box('My Stall',grid(S.p2p.filter(i=>i.seller==='you'),'You have nothing listed.')),
- watch:()=>modalFor()+box('Watchlist',grid(S.p2p.filter(i=>S.fav.has(i.id)),'Star an item to watch it.')),
- offers:()=>box('Offers',`<p class='mut'>No offers yet.</p>`),
- support:()=>box('Support',`<textarea placeholder='Describe the problem'></textarea><button class='p' onclick="toast('Message sent (demo)')">Send message</button>`)});
-document.addEventListener('click',e=>{if(!e.target.closest('.um'))document.querySelectorAll('.um .pop').forEach(x=>x.classList.remove('open'))});
-const r0=render;render=function(){r0();chrome()};
-
-const EYEOFF="<svg class='ic' viewBox='0 0 24 24'><path d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM4 4l16 16'/></svg>";
-const BOI="<svg class='ic' viewBox='0 0 24 24'><rect x='3' y='3' width='18' height='18' rx='3'/><path d='M9 15l6-6M10 9h5v5'/></svg>";
-const diff=i=>{const d=i.ask-i.mkt;return (d<=0?'−':'+')+e2(Math.abs(d))+' ('+(i.ask/i.mkt*100).toFixed(1)+'%)'};
-function shot(id){const i=S.p2p.find(x=>x.id===id),m=document.createElement('div');m.className='shot';m.innerHTML=imgTag(i);m.onclick=()=>m.remove();document.body.append(m)}
-let autoT;function autoR(){S.auto=!S.auto;clearInterval(autoT);if(S.auto)autoT=setInterval(p2pRender,10000);render()}
-S.pend=[{t:'Sell AK-47 | Redline to user2210'},{t:'Buy AWP | Asiimov from noscopeNL'}];
-function accept(k){S.log.unshift('Accepted: '+S.pend[k].t);S.pend.splice(k,1);render()}
-V.trades=()=>box('Pending trades <small class="mut">(sample)</small>',rows(S.pend.map((x,k)=>`<span>${esc(x.t)}</span><button class='p' onclick='accept(${k})'>Accept</button>`),'Nothing pending.'))+box('History',rows(S.log.map(esc),'No trades yet.'));
-function reprice(id){const v=+$('#ep'+id).value,i=S.p2p.find(x=>x.id===id);if(v>0){i.ask=+v.toFixed(2);toast('Price updated');render()}}
-function delist(id){const i=S.p2p.find(x=>x.id===id);S.p2p=S.p2p.filter(x=>x!==i);S.inv.push({...i,ask:undefined});render()}
-function quick(id){const i=S.inv.find(x=>x.id===id);S.inv=S.inv.filter(x=>x!==i);S.p2p.unshift({...i,ask:i.mkt,seller:'you',note:'',bids:0,auc:false,ends:'',at:Date.now()});render()}
-V.stall=()=>{const L=S.p2p.filter(i=>i.seller==='you'),url='skinmail.example/stall/you',tg=(k,l)=>`<label class='ck'>${l} ${S[k]?'on':'off'}<input type='checkbox' ${S[k]?'checked':''} onchange='S.${k}=this.checked;render()'></label>`;
- return modalFor()+`<div class='box prof'><span class='av0' style='display:grid;place-items:center'>S</span><div><h3>Your stall</h3><span class='chip'>Seller</span></div><span class='sp'></span>${tg('priv','Privacy')}${tg('away','Away')}<button title='Copy stall link' onclick="navigator.clipboard?.writeText('${url}');toast('Link copied')">${url} ⧉</button></div>
- <p class='mut'>${L.length} items (${e2(sum(L,i=>i.ask))})</p>${L.length?`<div class='pgrid'>${L.map(i=>`<div>${pcard(i)}<div class='edit'><input type='number' step='0.01' aria-label='Price in EUR' id='ep${i.id}' value='${i.ask}'><button title='Save price' onclick='reprice(${i.id})'>✎</button><button title='Remove listing' onclick='delist(${i.id})'>×</button></div></div>`).join('')}</div>`:''}
- <h3>Inventory</h3><div class='grid'>${S.inv.map(i=>card(i,i.mkt,false,`quick(${i.id})`)).join('')}</div><p class='mut'>Click an item to list it at market price.</p>`};
-const c0=chrome;chrome=function(){c0();$('#alert')?.remove();const n=S.pend.length;$('#nt').textContent=n||'';if(n)$('#view').insertAdjacentHTML('afterbegin',`<div class='alert' id='alert' onclick="tab('trades')"><b>Action required:</b> ${n} pending trade${n>1?'s':''} (sample)</div>`)};
-S.fav=new Set();
-render();
-
-const TH={dark:'#1d2028',noir:'#08090b',light:'#f4f4f4',green:'#0f9d84',neon:'#f0f',legacy:'#555',winter:'#f2b83b',dynamic:'#999'};
-let PREF={th:'winter',snow:true};try{Object.assign(PREF,JSON.parse(localStorage.getItem('sm-theme')))}catch(e){}
-const save=()=>{try{localStorage.setItem('sm-theme',JSON.stringify(PREF))}catch(e){}};
-let dyn,flakes=[],raf,ac,mt;
-function setTheme(t){PREF.th=t;save();const r=document.documentElement;r.dataset.th=t;clearInterval(dyn);r.style.removeProperty('--acc');
- if(t==='dynamic'){let h=215;const f=()=>r.style.setProperty('--acc',`hsl(${h=(h+2)%360} 80% 55%)`);f();dyn=setInterval(f,500)}
- $('#tg').innerHTML=Object.entries(TH).map(([k,c])=>`<button class='${k===t?'on':''}' onclick="event.stopPropagation();setTheme('${k}')"><i style='background:${c}'></i>${k[0].toUpperCase()+k.slice(1)}</button>`).join('');snow()}
-function setSnow(v){PREF.snow=v;save();snow()}
-function snow(){cancelAnimationFrame(raf);const c=$('#snow'),on=PREF.th==='winter'&&PREF.snow&&!matchMedia('(prefers-reduced-motion:reduce)').matches;$('#sn').checked=PREF.snow;c.style.display=on?'block':'none';if(!on)return;
- const x=c.getContext('2d');if(!flakes.length)flakes=Array.from({length:90},()=>[Math.random(),Math.random(),Math.random()*1.8+.7]);
- (function draw(){const W=c.width=innerWidth,H=c.height=innerHeight;x.fillStyle='#ffffffaa';for(const f of flakes){f[1]=(f[1]+f[2]*.0006)%1;x.beginPath();x.arc(f[0]*W+Math.sin(f[1]*20+f[2]*9)*12,f[1]*H,f[2],0,7);x.fill()}raf=requestAnimationFrame(draw)})()}
-/* Jingle Bells (1857, public domain), synthesised so no audio file is needed */
-function setMusic(v){clearInterval(mt);if(ac){ac.close();ac=null}if(!v)return;ac=new (window.AudioContext||window.webkitAudioContext)();
- const N='E E E2 E E E2 E G C D E4 F F F F F E E E E D D E D2 G2'.split(' '),F={C:523,D:587,E:659,F:698,G:784};
- const play=()=>{let t=ac.currentTime+.1;for(const n of N){const d=(+n[1]||1)*.24,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=F[n[0]];g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d}};
- play();mt=setInterval(play,N.reduce((a,n)=>a+(+n[1]||1),0)*240+800)}
-document.addEventListener('click',e=>{if(!e.target.closest('#thw'))$('#th').classList.remove('open')});
-setTheme(PREF.th);
-
-function dd(){document.querySelectorAll('select:not([data-dd])').forEach(s=>{s.dataset.dd=1;const w=document.createElement('span'),b=document.createElement('button');w.className='dd';if(s.style.width)w.style.width=s.style.width;b.type='button';
- const lab=()=>b.textContent=s.options[s.selectedIndex]?.text||'';lab();w.append(b);s.after(w);
- b.onclick=e=>{e.stopPropagation();const open=$('.ddm');if(open){open.remove();if(open.owner===b)return}const m=document.createElement('div'),r=b.getBoundingClientRect();m.className='ddm';m.owner=b;
-  [...s.options].forEach((o,k)=>{const x=document.createElement('button');x.textContent=o.text;if(k===s.selectedIndex)x.className='on';x.onclick=ev=>{ev.stopPropagation();m.remove();s.selectedIndex=k;lab();s.dispatchEvent(new Event('change',{bubbles:true}))};m.append(x)});
-  document.body.append(m);m.style.minWidth=r.width+'px';m.style.left=Math.min(r.left,innerWidth-m.offsetWidth-8)+'px';m.style.top=(r.bottom+m.offsetHeight+8>innerHeight?Math.max(8,r.top-m.offsetHeight-4):r.bottom+4)+'px'}})}
-new MutationObserver(dd).observe(document.body,{childList:true,subtree:true});dd();
-document.addEventListener('click',()=>$('.ddm')?.remove());addEventListener('scroll',e=>{if(!e.target.closest?.('.ddm'))$('.ddm')?.remove()},true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('.ddm')?.remove();if(e.key==='/'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){const q=$('.srch input');if(q){e.preventDefault();q.focus()}}});
-</script>
-</body>
-</html>
+ <div class='row sum'><span>Listing price</span><b id='fin'></b></div><div class='row'><span>Fee (${S.cfg.p2pFee}%)</span><b id='fee'></b></div><div class='row'><span>You receive</span><
