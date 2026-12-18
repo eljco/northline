@@ -420,6 +420,10 @@ header::before{content:'';position:absolute;left:0;right:0;bottom:-5px;height:5p
 .pc .pb{background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--ink) 3.5%,transparent) 0 1px,transparent 1px 8px)}
 .box.prof,.box.accb{background:repeating-linear-gradient(-45deg,var(--acc) 0 14px,#f3ecdc 14px 20px,#ff4d5e 20px 34px,#f3ecdc 34px 40px) top/100% 4px no-repeat,radial-gradient(circle,var(--dot) 1px,transparent 1.5px) 0 0/16px 16px,var(--card);padding-top:20px}
 .col .bar{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 10%,transparent),transparent 60%)}
+/* gem-shaped phase tags: fixed normal gem, text layered on top */
+.phz{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;text-align:center;vertical-align:middle;margin-left:6px;width:36px;height:32px;padding:0 0 7px;box-sizing:border-box;font-style:normal;font-size:8px;font-weight:700;line-height:1.05;color:#fff;text-shadow:0 1px 2px #000,0 0 4px #000a;white-space:normal;border:0;border-radius:0!important;background:none;filter:drop-shadow(0 2px 3px #0008)}
+.phz::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,color-mix(in srgb,var(--pc) 45%,#fff) 0%,var(--pc) 42%,color-mix(in srgb,var(--pc) 55%,#000) 100%);clip-path:polygon(22% 0,78% 0,100% 35%,50% 100%,0 35%)}
+.phz::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#fff5 0,#fff5 35%,transparent 35%),linear-gradient(to right,transparent 49.5%,#0003 50%,transparent 50.5%);clip-path:polygon(22% 0,78% 0,100% 35%,50% 100%,0 35%)}
 </style>
 </head>
 <body>
