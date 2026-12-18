@@ -373,7 +373,54 @@ body{background-image:radial-gradient(#ffffff07 1px,transparent 1px),radial-grad
  .dt{display:flex!important;flex-direction:column}.dl1{display:contents}
  .dt>.dc{order:1}.dl1>.dsc{order:2}.dl1>.slr{order:3}.dl1>.two2{order:4}.dl1>.box:last-child{order:5}.dt>.dbt{order:6}.dt>.dr{order:7}
  .ps{display:none}.dsc{font-size:15px}.mbox{padding-top:64px}.dc .dimg{min-height:240px}
-}</style>
+}
+/* 3d view + mobile polish */
+.insp .ib{width:min(560px,94vw);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.insp .seg{display:flex}.insp .seg button{flex:1;padding:10px}.insp .seg .on{background:var(--raise)}
+.stage{position:relative;height:300px;perspective:900px;border-radius:10px;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--rc) 40%,var(--card)));display:grid;place-items:center;touch-action:none;cursor:grab;overflow:hidden}
+.stage .obj{width:88%;transform-style:preserve-3d}.stage .obj img{width:100%;pointer-events:none;-webkit-user-drag:none}.stage .hint{position:absolute;top:8px;right:10px;font-size:12px;color:var(--mut)}
+.insp .row{display:flex;gap:8px}.insp .row button{flex:1}.insp p{margin:0;text-align:center;font-size:12px}
+@media(max-width:760px){
+ .dt>*{width:100%;max-width:none;min-width:0}.dc .dimg{height:250px;min-height:0}
+ .dact.tri{grid-template-columns:1fr 1fr!important}.dact.tri .p{grid-column:1/-1}
+ .dc .dch h3{font-size:19px}.dinfo .ptip{font-size:24px!important}
+}
+@media(hover:none){.stt2{display:none!important}}
+
+/* bigger weapon art */
+.pimg{overflow:hidden}.pimg>img{width:100%;height:84%;transform:scale(1.32);transition:transform .25s ease}.pc:hover .pimg>img{transform:scale(1.4)}
+.dimg>img{width:100%;height:100%;transform:scale(1.12)}
+.t .img img{transform:scale(1.3)}.t .img{overflow:visible}
+.drow .im img{transform:scale(1.25)}.insp .stage .obj{width:100%}
+@media(max-width:760px){.pimg>img{height:80%;transform:scale(1.3)}.dc .dimg>img{transform:scale(1.08)}}
+
+/* charm: left middle so it never covers stickers */
+.pimg .chm,.dimg .chm{top:50%!important;bottom:auto!important;left:10px!important;right:auto!important;transform:translateY(-60%)}
+.pimg .chm+.stt2,.dimg .chm+.stt2{left:8px!important;right:auto!important;top:calc(50% + 28px)!important}
+
+/* mail themed polish */
+::selection{background:var(--acc);color:#fff}*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}body{font-variant-numeric:tabular-nums}
+.pc:hover{box-shadow:0 14px 34px #0009,0 0 0 1px color-mix(in srgb,var(--rc) 55%,transparent),0 0 26px color-mix(in srgb,var(--rc) 20%,transparent)}
+.pgrid>.pc{animation:rise .24s ease both}@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.pgrid>.pc{animation:none}}
+/* keep header inside the viewport */
+@media(min-width:761px){header nav{min-width:0;flex:0 1 auto;overflow-x:auto;scrollbar-width:none}header nav::-webkit-scrollbar{display:none}header>.sp{min-width:0}.ps{max-width:150px;overflow:hidden;text-overflow:ellipsis}}
+@media(min-width:761px) and (max-width:1400px){.ps{display:none}}
+
+/* airmail stripe, striped banner, small background details */
+:root{--dot:color-mix(in srgb,var(--ink) 7%,transparent)}
+header::before{content:'';position:absolute;left:0;right:0;bottom:-5px;height:5px;background:repeating-linear-gradient(-45deg,var(--acc) 0 14px,#f3ecdc 14px 20px,#ff4d5e 20px 34px,#f3ecdc 34px 40px);pointer-events:none}
+.post{position:relative;overflow:hidden;padding-top:24px}.post::before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(-45deg,var(--acc) 0 14px,#f3ecdc 14px 20px,#ff4d5e 20px 34px,#f3ecdc 34px 40px)}
+.alert{background:repeating-linear-gradient(-45deg,#e5484d26 0 10px,#e5484d14 10px 20px);border:1px dashed #e5484d88}
+.mbox{background:repeating-linear-gradient(-45deg,var(--acc) 0 14px,#f3ecdc 14px 20px,#ff4d5e 20px 34px,#f3ecdc 34px 40px) top/100% 4px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2744%27%20height%3D%2734%27%3E%3Cpath%20d%3D%27M14%2012l8%208%208-8%27%20fill%3D%27none%27%20stroke%3D%27%23888%27%20stroke-opacity%3D%27.10%27%20stroke-width%3D%273%27/%3E%3C/svg%3E") 0 0/44px 34px,var(--bg)}
+.dt .box,.side,.cats,.pop{background:radial-gradient(circle,var(--dot) 1px,transparent 1.5px) 0 0/16px 16px,var(--card)}
+.dimg{background:repeating-linear-gradient(45deg,var(--dot) 0 1px,transparent 1px 12px),radial-gradient(ellipse at 50% 42%,#ffffff14,transparent 62%),linear-gradient(180deg,var(--card) 10%,color-mix(in srgb,var(--rc) 42%,var(--card)))}
+.cw svg{background:radial-gradient(circle,var(--dot) 1px,transparent 1.5px) 0 0/14px 14px,var(--well)}
+.pc .pb{background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--ink) 3.5%,transparent) 0 1px,transparent 1px 8px)}
+.box.prof,.box.accb{background:repeating-linear-gradient(-45deg,var(--acc) 0 14px,#f3ecdc 14px 20px,#ff4d5e 20px 34px,#f3ecdc 34px 40px) top/100% 4px no-repeat,radial-gradient(circle,var(--dot) 1px,transparent 1.5px) 0 0/16px 16px,var(--card);padding-top:20px}
+.col .bar{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 10%,transparent),transparent 60%)}
+</style>
 </head>
 <body>
 <header>
@@ -417,7 +464,7 @@ const S={bal:50,profit:0,tab:'bots',sel:new Set(),selBot:new Set(),
 const COLMAP={"AK-47 | Case Hardened": "The Arms Deal Collection", "AK-47 | Redline": "The Phoenix Collection", "AWP | Asiimov": "The Phoenix Collection", "Desert Eagle | Blaze": "The Dust Collection", "Glock-18 | Fade": "The Assault Collection", "P250 | Sand Dune": "The Dust 2 Collection", "AWP | Dragon Lore": "The Cobblestone Collection", "AWP | Medusa": "The Gods and Monsters Collection", "USP-S | Kill Confirmed": "The Shadow Collection", "SSG 08 | Dragonfire": "The Glove Collection", "Tec-9 | Brother": "The Fracture Collection", "M4A1-S | Printstream": "The Operation Broken Fang Collection", "AK-47 | Slate": "The Snakebite Collection", "M4A4 | Howl": "The Huntsman Collection", "Sport Gloves | Hedge Maze": "The Glove Collection"};
 const colOf=i=>COLMAP[i.name.replace(/\s\((FN|MW|FT|WW|BS)\)$/,'')]||'';
 const CHS=['',"Lil' Ava",'',"That's Bananas",'','Die-cast AK','',"Lil' Squirt",'Hot Sauce'],CHP={"Lil' Ava":4.2,"That's Bananas":7.5,'Die-cast AK':2.1,"Lil' Squirt":3.8,'Hot Sauce':11.4};
-const SKP={'Crown (Foil)':680,'Titan (Holo) | Katowice 2014':1450,'iBUYPOWER (Holo) | Katowice 2014':9800,'Clan-Mystik (Holo) | Katowice 2014':420,'Flammable (Foil)':38,'High Heat':0.38,'Howling Dawn':3300,'Headshot Guarantee':22,'Hello AK-47':14,'Dragon Lore (Foil)':260};
+const SKP={'Crown (Foil)':2000,'Titan (Holo) | Katowice 2014':18000,'iBUYPOWER (Holo) | Katowice 2014':90000,'Clan-Mystik (Holo) | Katowice 2014':5000,'Flammable (Foil)':38,'High Heat':0.38,'Howling Dawn':3300,'Headshot Guarantee':22,'Hello AK-47':14,'Dragon Lore (Foil)':260};
 const skRef=n=>SKP[n]!=null?SKP[n]:+(1.5+[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%90).toFixed(2);
 S.pf={q:'',min:'',max:'',wear:[],rar:[],phase:[],col:'any',charm:'',fdmin:'',fdmax:'',blmin:'',blmax:'',norare:0,fmin:'',fmax:'',sk:['','',''],sl:['any','any','any'],sticker:0,stt:0,cat:'All',sort:'deal',lt:'all'};
 {const EXTRA=[['Karambit | Crimson Web (FN)',1450,'Covert'],['Butterfly Knife | Fade (FN)',2100,'Covert'],['M9 Bayonet | Doppler (FN)',780,'Covert','Phase 3'],['Sport Gloves | Hedge Maze (FT)',1850,'Covert'],['AWP | Medusa (WW)',320,'Covert'],['Karambit | Doppler (FN)',1120,'Covert','Phase 2'],['Karambit | Doppler (FN)',1050,'Covert','Phase 4'],['Karambit | Doppler (FN)',1090,'Covert','Phase 1'],['Karambit | Doppler (FN)',5600,'Covert','Ruby'],['Karambit | Doppler (FN)',3300,'Covert','Sapphire'],['Karambit | Doppler (FN)',1900,'Covert','Black Pearl'],['Butterfly Knife | Gamma Doppler (FN)',1650,'Covert','Emerald'],['Butterfly Knife | Fade (FN)',2050,'Covert','',{fade:96.4}],['Karambit | Fade (FN)',1250,'Covert','',{fade:88.1}],['AK-47 | Case Hardened (FT)',1250,'Classified','',{blue:87.3}],['AK-47 | Case Hardened (FT)',320,'Classified','',{blue:34.5}],['AK-47 | Case Hardened (FT)',74,'Classified','',{blue:8.2}]],SEL=['zerofloat','kato_holder','tradeking','noscopeNL','skinvault','candy_owl','redlinegod','mailroom'];
@@ -440,7 +487,7 @@ const IMGURL={"AWP | Dragon Lore": "https://community.akamai.steamstatic.com/eco
 const SP='https://community.akamai.steamstatic.com/economy/image/';let DB={};
 fetch('skin-images.json').then(r=>r.ok?r.json():{}).then(d=>{DB=d;const dl=document.createElement('datalist');dl.id='cat';dl.innerHTML=Object.keys(d).filter(k=>k.includes(' | ')).slice(0,20000).map(k=>`<option value="${esc(k)}">`).join('');document.body.appendChild(dl);render()}).catch(()=>{});
 const stkTag=i=>i.stk&&i.stk.length?`<div class='stk'>${i.stk.map(n=>`<span title='${esc(n)}'>${skImg(n,16)}</span>`).join('')}${i.sp?' <b>+'+i.sp+'% SP</b>':''}</div>`:'';
-function imgTag(i){const k=i.name.replace(/\s\((FN|MW|FT|WW|BS)\)$/,''),d=(i.phase&&DB[k+'#'+i.phase])||DB[k],u=IMG[i.name]||(REMOTE&&(!i.phase&&IMGURL[k]?IMGURL[k]+'/256fx256f':d?(d.startsWith('http')?d:SP+d)+'/256fx256f':''));return u?`<img src="${u}" alt="" loading="lazy" onerror="this.outerHTML='<span class=ph>${i.name.split(' | ')[0]}</span>'">`:`<span class='ph'>${i.name.split(' | ')[0]}</span>`}
+function imgTag(i){const k=i.name.replace(/\s\((FN|MW|FT|WW|BS)\)$/,''),d=(i.phase&&DB[k+'#'+i.phase])||DB[k],u=IMG[i.name]||(REMOTE&&(!i.phase&&IMGURL[k]?IMGURL[k]+'/512fx512f':d?(d.startsWith('http')?d:SP+d)+'/512fx512f':''));return u?`<img src="${u}" alt="" loading="lazy" onerror="this.outerHTML='<span class=ph>${i.name.split(' | ')[0]}</span>'">`:`<span class='ph'>${i.name.split(' | ')[0]}</span>`}
 const card=(i,price,sel,click,extra='')=>{const m=i.name.match(/^(.*?) \| (.*?) \((\w+)\)$/)||[0,'',i.name,''],d=i.mkt?(price/i.mkt-1)*100:0,st=i.stk&&i.stk.length;return `<div class='it ${sel?'sel':''}' style='--rc:${COL[i.r]}' onclick='${click}'><div class='top'><span>${m[3]?m[3]+' / '+floatOf(i).toFixed(4):''}</span></div>${noteTag(i)}<div class='img'>${imgTag(i)}</div><div class='nm'><small>${m[1]}</small><h4>${m[2]}</h4></div>${stkTag(i)}<div class='pr'><span>${e2(price)}</span>${Math.abs(d)>.05?`<em class='dl' style='font-style:normal'>${d>0?'+':''}${d.toFixed(1)}%</em>`:''}</div><div class='ex'>${extra?extra.replace(/^ \u00b7 /,''):'Market '+e2(i.mkt)}</div></div>`};
 const PHC={'Phase 1':'#7b6bdc','Phase 2':'#e0549f','Phase 3':'#2bb3a0','Phase 4':'#4b8bff','Ruby':'#e0243c','Sapphire':'#2b6bff','Black Pearl':'#8a5fd0','Emerald':'#2ecc71'};
 const PT={All:null,Rifles:/^(AK-47|M4A4|M4A1-S|Galil|FAMAS|SG 553|AUG)/,Pistols:/^(Glock|USP|P2000|P250|Tec-9|Five-SeveN|CZ75|Desert Eagle|R8|Dual)/,SMGs:/^(MAC-10|MP\d|P90|PP-Bizon|UMP)/,Snipers:/^(AWP|SSG|SCAR|G3SG1)/,Knives:/Karambit|Knife|Bayonet|Dagger|Kukri/,Gloves:/Gloves|Wraps/};
@@ -460,9 +507,8 @@ setInterval(()=>document.querySelectorAll('.cd').forEach(e=>{const i=S.p2p.find(
 function pcard(i){const m=i.name.match(/^(.*?) \| (.*?) \((\w+)\)$/),w=wearOf(i),f=floatOf(i),d=i.ask-i.mkt,pc=(i.ask/i.mkt-1)*100,h=hs(i.name+i.id),on=S.fav.has(i.id);
  const svg=p=>`<svg class='ic' viewBox='0 0 24 24'>${p}</svg>`;
  return `<div class='pc' style='--rc:${COL[i.r]}' onclick='S.focus=${i.id};render()'><div class='ph1'><b>${m?esc((/Knife|Karambit|Bayonet|Gloves|Wraps/.test(m[1])?'★ ':'')+m[1]+' | '+m[2]):esc(i.name)}</b><span>${WEAR[w]||'&nbsp;'}${i.phase?` <i class='phz' style='--pc:${PHC[i.phase]}'>${i.phase}</i>`:''}</span></div>
- <div class='pimg'>${noteTag(i)}<span class='ago'>${ago(i)}<i></i></span><button class='eye2 ${on?'on':''}' title='${watchers(i)} watching. Click to ${on?'unwatch':'watch'}' onclick='event.stopPropagation();fav(${i.id})'>${on?EYEOFF:IC.eye}${watchers(i)}</button>${imgTag(i)}${skRow(i)}${i.charm?`<span class='chm'>${skImg('Charm | '+i.charm,30)}</span><span class='stt2 rt'><b>Charm | ${esc(i.charm)}</b>Reference price: <b>${e2(CHP[i.charm]||3)}</b></span>`:''}${i.auc?`<span class='tag'>Auction</span>`:''}<span class='acts'><button title='Find similar' onclick='event.stopPropagation();dtSimilar(${i.id})'>${svg("<rect x='4' y='4' width='12' height='12' rx='2'/><path d='M9 20h9a2 2 0 002-2V9'/>")}</button><button title='Screenshot' onclick='event.stopPropagation();shot(${i.id})'>${svg("<path d='M3 8h4l2-3h6l2 3h4v11H3z'/><circle cx='12' cy='13' r='3.5'/>")}</button><button title='Inspect' onclick='event.stopPropagation();S.focus=${i.id};render()'>${svg("<circle cx='10' cy='10' r='6'/><path d='M15 15l5 5M10 7v6M7 10h6'/>")}</button></span></div>
+ <div class='pimg'>${noteTag(i)}<span class='ago'>${ago(i)}<i></i></span><button class='eye2 ${on?'on':''}' title='${watchers(i)} watching. Click to ${on?'unwatch':'watch'}' onclick='event.stopPropagation();fav(${i.id})'>${on?EYEOFF:IC.eye}${watchers(i)}</button>${imgTag(i)}${skRow(i)}${i.charm?`<span class='chm'>${skImg('Charm | '+i.charm,30)}</span><span class='stt2 rt'><b>Charm | ${esc(i.charm)}</b>Reference price: <b>${e2(CHP[i.charm]||3)}</b></span>`:''}${i.auc?`<span class='tag'>Auction</span>`:''}<span class='acts'><button title='Find similar' onclick='event.stopPropagation();dtSimilar(${i.id})'>${svg("<rect x='4' y='4' width='12' height='12' rx='2'/><path d='M9 20h9a2 2 0 002-2V9'/>")}</button><button title='Screenshot' onclick='event.stopPropagation();insp(${i.id})'>${svg("<path d='M3 8h4l2-3h6l2 3h4v11H3z'/><circle cx='12' cy='13' r='3.5'/>")}</button><button title='Inspect' onclick='event.stopPropagation();S.focus=${i.id};render()'>${svg("<circle cx='10' cy='10' r='6'/><path d='M15 15l5 5M10 7v6M7 10h6'/>")}</button></span></div>
  <div class='pb'><div class='pp'><b class='ptip'>${e2(i.ask)}<span class='ptt'><span><i>Base price</i><b>${e2(i.mkt)}</b></span><span><i>Item factor</i><b class='${d<=0?'good':'bad'}'>${d<=0?'':'+'}${e2(d)}</b></span><span class='fin'><i>Final price</i><b>${e2(i.ask)}</b></span></span></b><em class='${d<=0?'g':'r'}'>${diff(i)}</em></div>
- <div class='bo' title='Highest buy order | market reference'>${BOI}<b>${e2(i.mkt*.985)}</b><i>|</i><b>${e2(i.mkt)}</b></div>
  <div class='pfl'><div class='fl'><i style='left:${Math.min(99,f*100).toFixed(2)}%'></i></div><div class='pfv'><span style='color:var(--ink)'>${f.toFixed(10)}</span><span>${h%1000}</span></div></div>
  <div class='pft'><span class='on'><i class='od ${i.id%3?'':'live'}'></i>${i.id%3?'Offline':'Online'}</span><span class='cd' data-id='${i.id}'>${fmtCd(cdLeft(i))}</span><div class='foot'><span>${i.auc?i.bids+' bids':esc(i.seller)}</span><button class='star ${on?'on':''}' aria-label='Watch' onclick='event.stopPropagation();fav(${i.id})'>${on?'★':'☆'}</button></div></div></div></div>`}
 function fav(id){S.fav.has(id)?S.fav.delete(id):S.fav.add(id);render()}
@@ -653,7 +699,7 @@ function focusPanel(){const i=S.p2p.find(x=>x.id===S.focus);if(!i)return '';
  </div>
  <div class='dc box' style='--rc:${COL[i.r]}'>
   <div class='dch'><div><h3>${esc(star+(m[1]?m[1]+' | '+m[2]:i.name))}</h3><span class='mut'>${WEAR[w]||''}${i.phase?' <i class="phz" style="--pc:'+PHC[i.phase]+'">'+i.phase+'</i>':''}${i.fade!=null?' <i class="phz" style="--pc:#e0549f">Fade '+i.fade+'%</i>':''}${i.blue!=null?' <i class="phz" style="--pc:#4b8bff">Blue '+i.blue+'%</i>':''}</span></div><button class='eye' title='People watching. Click to watch' onclick='fav(${i.id})'>${IC.eye} ${watchers(i)} ${S.fav.has(i.id)?'★':'☆'}</button></div>
-  <div class='dimg'>${imgTag(i)}${i.charm?`<span class='chm' style='right:14px;top:14px'>${skImg('Charm | '+i.charm,34)}</span><span class='stt2 rt' style='top:56px'><b>Charm | ${esc(i.charm)}</b>Reference price: <b>${e2(CHP[i.charm]||3)}</b></span>`:''}${skRowLg(i)}</div>
+  <div class='dimg'>${imgTag(i)}<span class='acts'><button title='3D view' onclick='insp(${i.id})'><svg class='ic' viewBox='0 0 24 24'><path d='M3 8h4l2-3h6l2 3h4v11H3z'/><circle cx='12' cy='13' r='3.5'/></svg></button><button title='Inspect in game' onclick='gameInspect(${i.id})'><svg class='ic' viewBox='0 0 24 24'><path d='M8 5l11 7-11 7z'/></svg></button></span>${i.charm?`<span class='chm' style='right:14px;top:14px'>${skImg('Charm | '+i.charm,34)}</span><span class='stt2 rt' style='top:56px'><b>Charm | ${esc(i.charm)}</b>Reference price: <b>${e2(CHP[i.charm]||3)}</b></span>`:''}${skRowLg(i)}</div>
   <div class='dinfo'><div class='pp'><b class='ptip' style='font-size:26px'>${e2(i.ask)}<span class='ptt'><span><i>Base price</i><b>${e2(i.mkt)}</b></span><span><i>Item factor</i><b class='${d<=0?'good':'bad'}'>${d<=0?'':'+'}${e2(d)}</b></span><span class='fin'><i>Final price</i><b>${e2(i.ask)}</b></span><small>Powered by SkinMail Appraiser</small></span></b><em class='${d<=0?'g':'r'}'>${diff(i)}</em></div>
   <div class='fl' style='margin:12px 0 6px'><i style='left:${Math.min(99,f*100).toFixed(2)}%'></i></div><div class='pfv'><span>${f.toFixed(9)}</span><span>${esc(i.seller)}</span></div>
   ${i.auc?`<div class='row' style='margin-top:12px'><span class='mut'>Current bid</span><b>${e2(i.ask)}</b></div><div class='row'><span class='mut'>Bids / ends in</span><b>${i.bids} / ${i.ends}</b></div><div class='dact'><input type='number' step='0.01' id='bid' value='${min}'><button class='p' onclick='bid(${i.id},${min})'>Place bid (min ${e2(min)})</button></div><div class='dact'><button onclick='rival(${i.id})'>Simulate rival bid</button><button onclick='endAuc(${i.id})'>End auction (demo)</button></div><p class='mut' style='margin:8px 0 0'>${i.hi==='you'?'You are the highest bidder.':'Your bid is held from your balance and refunded if you are outbid.'}</p>`
@@ -746,9 +792,26 @@ const WN={FN:'Factory New',MW:'Minimal Wear',FT:'Field-Tested',WW:'Well-Worn',BS
 const mhn=n=>{const m=n.match(/^(.*) \((FN|MW|FT|WW|BS)\)$/);return m?(/Knife|Karambit|Bayonet|Gloves|Wraps/.test(m[1])?'\u2605 ':'')+m[1]+' ('+WN[m[2]]+')':null};
 async function priceSync(){const set=(ok,t)=>{const b=$('#ps');if(b){b.textContent='\u25cf '+t;b.className='ps'+(ok?' on':'')}};
  try{let c=null;try{c=JSON.parse(localStorage.getItem('sm-prices'))}catch(e){}
-  if(!c||Date.now()-c.t>6e5){const r=await fetch('https://api.skinport.com/v1/items?app_id=730&currency=EUR');if(!r.ok)throw 0;const a=await r.json();c={t:Date.now(),p:{}};a.forEach(x=>{const v=x.min_price||x.suggested_price;if(v)c.p[x.market_hash_name]=v});try{localStorage.setItem('sm-prices',JSON.stringify(c))}catch(e){}}
-  let n=0;[...S.inv,...S.bots,...S.p2p].forEach(i=>{if(i.phase||i.px)return;const k=mhn(i.name),v=k&&c.p[k];if(!v)return;const r=v/i.mkt;i.mkt=v;if(i.ask)i.ask=+(i.ask*r).toFixed(2);i.px=1;n++});
-  if(!n)throw 0;set(1,'Live prices (Skinport)');render()}catch(e){set(0,'Sample prices')}}
+  if(!c||Date.now()-c.t>6e5){c=null;
+   try{const r=await fetch('prices.json',{cache:'no-store'});if(r.ok)c={t:Date.now(),p:await r.json(),src:'CSFloat'}}catch(e){}
+   if(!c){const r=await fetch('https://api.skinport.com/v1/items?app_id=730&currency=EUR');if(!r.ok)throw 0;const a=await r.json();c={t:Date.now(),p:{},src:'Skinport'};a.forEach(x=>{const v=x.min_price||x.suggested_price;if(v)c.p[x.market_hash_name]=v})}
+   try{localStorage.setItem('sm-prices',JSON.stringify(c))}catch(e){}}
+  let n=0;[...S.inv,...S.bots,...S.p2p].forEach(i=>{if(i.phase||i.px)return;const k=mhn(i.name),v=k&&c.p[k];if(!v)return;i.mkt=v;i.px=1;n++});
+  for(const k in SKP){const v=c.p['Sticker | '+k];if(v)SKP[k]=v}for(const k in CHP){const v=c.p['Charm | '+k];if(v)CHP[k]=v}
+  if(!n)throw 0;repriceAll();set(1,'Live prices ('+c.src+')');render()}catch(e){set(0,'Sample prices')}}
+const WR={FN:[0,.07],MW:[.07,.15],FT:[.15,.38],WW:[.38,.45],BS:[.45,1]};
+const ffac=i=>{const r=WR[wearOf(i)];if(!r)return 1;const pos=(floatOf(i)-r[0])/(r[1]-r[0]),amp=i.mkt<100?.9:i.mkt<1000?.25:.08;return 1+amp*Math.pow(Math.max(0,1-pos/.12),1.6)-.05*Math.max(0,(pos-.75)/.25)};
+const prem=i=>(i.stk||[]).reduce((a,n)=>a+skRef(n)*.03,0);
+function repriceAll(){S.p2p.forEach(i=>{if(i.rf==null)i.rf=[.9,.94,.97,1,1.03,1.07][hs(i.name+i.id)%6];i.ask=+(i.mkt*i.rf*ffac(i)+prem(i)).toFixed(2)})}
+function gameInspect(id){const i=S.p2p.find(x=>x.id===id);if(i&&i.inspect)location.href=i.inspect;else toast('No inspect link on this demo listing')}
+function insp(id){const i=S.p2p.find(x=>x.id===id);if(!i)return;document.querySelector('.shot')?.remove();const m=document.createElement('div');m.className='shot insp';m.style.cursor='default';
+ m.innerHTML=`<div class='ib' onclick='event.stopPropagation()'><div class='seg'><button class='on'>Front Side</button><button>Back Side</button></div><div class='stage' style='--rc:${COL[i.r]}'><div class='obj'>${imgTag(i)}</div><span class='hint'>\u2194 drag to rotate</span></div><p class='mut'>Rotation is approximate, built from the 2D preview</p><div class='row'><button class='p' onclick='gameInspect(${id})'>Inspect in game</button><button class='cl'>Close</button></div></div>`;
+ document.body.append(m);const st=m.querySelector('.stage'),ob=m.querySelector('.obj'),tb=m.querySelectorAll('.seg button');let ry=0,rx=0,dn=0,x0=0,y0=0;
+ const ap=()=>ob.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`,sd=()=>{const b=Math.cos(ry*Math.PI/180)<0?1:0;tb.forEach((t,k)=>t.classList.toggle('on',k===b))};
+ tb.forEach((t,k)=>t.onclick=()=>{ob.style.transition='transform .4s';ry=k*180;rx=0;ap();sd();setTimeout(()=>ob.style.transition='',420)});
+ st.onpointerdown=e=>{dn=1;x0=e.clientX;y0=e.clientY;st.setPointerCapture(e.pointerId)};st.onpointerup=()=>dn=0;
+ st.onpointermove=e=>{if(!dn)return;ry+=(e.clientX-x0)*.6;rx=Math.max(-25,Math.min(25,rx-(e.clientY-y0)*.3));x0=e.clientX;y0=e.clientY;ap();sd()};
+ m.onclick=m.querySelector('.cl').onclick=()=>m.remove()}
 S.fav=new Set();
 render();
 
@@ -779,7 +842,7 @@ function dd(){document.querySelectorAll('select:not([data-dd])').forEach(s=>{s.d
 new MutationObserver(dd).observe(document.body,{childList:true,subtree:true});dd();
 document.addEventListener('click',()=>$('.ddm')?.remove());addEventListener('scroll',e=>{if(!e.target.closest?.('.ddm'))$('.ddm')?.remove()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('.ddm')?.remove();if(e.key==='/'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){const q=$('.srch input');if(q){e.preventDefault();q.focus()}}});
-priceSync();
+repriceAll();render();priceSync();
 </script>
 </body>
 </html>
