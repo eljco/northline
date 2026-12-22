@@ -472,6 +472,10 @@ header::before{content:'';position:absolute;left:0;right:0;bottom:-5px;height:5p
 .sl.bal .sli{padding:3px 3px 0}.sl.bal svg{width:100%;height:100%;filter:drop-shadow(0 3px 7px #f2b83b44);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}.sl.bal:hover svg{transform:rotate(-5deg) scale(1.07)}
 .sl.bal em{align-self:stretch;width:100%;color:#ffd24a;font:800 13px var(--f1);letter-spacing:.03em;background:#000c;text-align:center}
 .est{margin-top:6px;font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+/* confirm popups always sit above neighbouring cards */
+.trd,.trc,.wdc{position:relative}
+.bpc:has(.cfm),.trd:has(.cfm),.trc:has(.cfm),.wdc:has(.cfm){z-index:40}
+.bp-bar{position:relative;z-index:20}
 /* ===== motion + feedback ===== */
 @keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes pin{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
@@ -702,12 +706,12 @@ p2p(){const P=S.pf,W=['FN','MW','FT','WW','BS'];
   <select onchange="pfSet('sort',this.value,1)">${[['deal','Best deals'],['low','Lowest price'],['high','Highest price'],['float','Lowest float'],['new','Newest'],['end','Ending soon']].map(([k,l])=>`<option value='${k}' ${P.sort===k?'selected':''}>${l}</option>`).join('')}</select></div>
   <div class='pgrid' id='p2pg'></div></div></div>
  <div class="box" style="margin-top:22px"><h3>List one of your skins</h3><p class="mut">SkinMail takes ${S.cfg.p2pFee}% from the seller on completion. Click an item, then set a price.</p>
- <div class="grid">${S.inv.map(i=>card(i,i.mkt,S.sel.has(i.id),`S.sel.clear();tog(S.sel,${i.id})`)).join('')}</div>
+ <div class="grid">${avail().map(i=>card(i,i.mkt,S.sel.has(i.id),`S.sel.clear();tog(S.sel,${i.id})`)).join('')}</div>
  ${invSel().length?sellPanel():''}</div>`},
 sell(){
  const t=sum(invSel(),i=>i.mkt),pay=sum(invSel(),instBid);
  return `<div class="box"><h3>Instant sell</h3><p class="mut">Get balance immediately at ${100-S.cfg.instant}% of market value. Convenience costs ${S.cfg.instant}%. Want full price? Use P2P.</p></div>
- <div class="grid">${S.inv.map(i=>card(i,instBid(i),S.sel.has(i.id),`tog(S.sel,${i.id})`,' · mkt '+e2(i.mkt))).join('')||'<p class="mut">Nothing to sell.</p>'}</div>
+ <div class="grid">${avail().map(i=>card(i,instBid(i),S.sel.has(i.id),`tog(S.sel,${i.id})`,' · mkt '+e2(i.mkt))).join('')||'<p class="mut">Nothing to sell.</p>'}</div>${lockedNote()}
  <div class="box" style="margin-top:14px"><div class="row"><span>Market value</span><b>${e2(t)}</b></div><div class="row"><span>Instant payout</span><b class="good">${e2(pay)}</b></div>
  <button class="p" ${S.sel.size?'':'disabled'} onclick="instant()">Sell for ${e2(pay)}</button></div>`},
 dep(){
@@ -727,7 +731,7 @@ V.bots=function(){
  const tile=(i,p,set,v)=>`<div class='t ${S[set].has(i.id)?'sel':''}' style='--rc:${COL[i.r]}' title='${esc(i.name)}' onclick='tog(S.${set},${i.id})'><small>${wearOf(i)} · ${floatOf(i).toFixed(3)}</small><div class='img'>${imgTag(i)}</div><small>${esc(i.name.replace(/\s\(\w+\)$/,''))}</small><b>${e2(v(i))}</b><div class='fl'><i style='left:${Math.min(98,floatOf(i)*100)}%'></i></div></div>`;
  const col=(title,items,set,q,qk,sk,v,tot,chosen)=>{const L=items.filter(i=>i.name.toLowerCase().includes(S[qk].toLowerCase())&&rngOk(v(i),F.min,F.max)&&(!F.clr||colour(i)===F.clr)&&(!F.stk||i.stk?.length)&&(!F.chm||i.charm)&&(set!=='selBot'||!F.aff||S.selBot.has(i.id)||v(i)<=S.bal+give-get)&&(!F.wear.length||F.wear.includes(wearOf(i)))).sort((a,b)=>S[sk]==='max'?v(b)-v(a):v(a)-v(b));
  return `<div><section class='col'><div class='bar' title='Show or hide' onclick="const o=this.nextElementSibling;o.style.display=o.style.display?'':'none'"><b><i class='chev'></i>${title}</b><span>${e2(tot)}</span></div><div class='offer'>${chosen.map(i=>tile(i,0,set,v)).join('')||`<p><b>${title==='You offer'?'Your offer':'You receive'}</b>${title==='You offer'?'Add the items you want to trade':'Add the items you want from our bots'}</p>`}</div></section><section class='col'><div class='tools'><button class='rf' title='Refresh' onclick='render()'>↻</button><input type='text' placeholder='Search inventory...' value='${esc(S[qk])}' onchange='S.${qk}=this.value;render()'><select onchange='S.${sk}=this.value;render()'><option value='max' ${S[sk]==='max'?'selected':''}>Price: max</option><option value='min' ${S[sk]==='min'?'selected':''}>Price: min</option></select></div><div class='tg'>${L.map(i=>tile(i,0,set,v)).join('')||'<p class="mut">No items match.</p>'}</div><div class='tfoot'><span class='mut'>Total value: <b>${e2(sum(items,v))}</b></span>${set==='sel'?`<button onclick='S.inv.forEach(i=>S.sel.add(i.id));render()'>Select all</button>`:`<button onclick='S.selBot.clear();render()'>Clear</button>`}</div></section></div>`};
- return `<div class='tr'>${col('You offer',S.inv,'sel',S.q1,'q1','s1',botBid,give,invSel())}
+ return `<div class='tr'>${col('You offer',avail(),'sel',S.q1,'q1','s1',botBid,give,invSel())}
  <div class='side2'><button class='p' style='padding:15px;font-size:15px' ${off||after<0?'disabled':''} onclick='botTrade()'>${after<0?'Not enough balance':'Trade items'}</button>
  <div class='box'><div class='row'><span class='mut'>Balance after</span><b class='${after<0?'bad':''}'>${e2(after)}</b></div></div>
  <div class='box'>
@@ -913,7 +917,7 @@ function quick(id){const i=S.inv.find(x=>x.id===id);S.inv=S.inv.filter(x=>x!==i)
 V.stall=()=>{const L=S.p2p.filter(i=>i.seller==='you'),url='skinmail.example/stall/you',tg=(k,l)=>`<label class='ck'>${l} ${S[k]?'on':'off'}<input type='checkbox' ${S[k]?'checked':''} onchange='S.${k}=this.checked;render()'></label>`;
  return modalFor()+`<div class='box prof'><span class='av0' style='display:grid;place-items:center'>S</span><div><h3>Your stall</h3><span class='chip'>Seller</span></div><span class='sp'></span>${tg('priv','Privacy')}${tg('away','Away')}<button title='Copy stall link' onclick="navigator.clipboard?.writeText('${url}');toast('Link copied')">${url} ⧉</button></div>
  <p class='mut'>${L.length} items (${e2(sum(L,i=>i.ask))})</p>${L.length?`<div class='pgrid'>${L.map(i=>`<div>${pcard(i)}<div class='edit'><input type='number' step='0.01' aria-label='Price in EUR' id='ep${i.id}' value='${i.ask}'><button title='Save price' onclick='reprice(${i.id})'>✎</button><button title='Remove listing' onclick='delist(${i.id})'>×</button></div></div>`).join('')}</div>`:''}
- <h3>Inventory</h3><div class='grid'>${S.inv.map(i=>card(i,i.mkt,false,`quick(${i.id})`)).join('')}</div><p class='mut'>Click an item to list it at market price.</p>`};
+ <h3>Inventory</h3><div class='grid'>${avail().map(i=>card(i,i.mkt,false,`quick(${i.id})`)).join('')}</div><p class='mut'>Click an item to list it at market price.</p>${lockedNote()}`};
 const c0=chrome;chrome=function(){c0();$('#nt').textContent=pendN()||''};
 
 const NI={backpack:"<path d='M7 8a5 5 0 0110 0v12H7zM9 20v-5h6v5M9 5V3h6v2'/>",bots:"<path d='M4 9h15l-4-4M20 15H5l4 4'/>",p2p:"<path d='M4 10v11h16V10M3 10l2-7h14l2 7zM10 21v-6h4v6'/>",forum:"<path d='M4 4h16v13H9l-5 4z'/>",sell:"<path d='M3 12V3h9l9 9-9 9z'/><circle cx='8' cy='8' r='1'/>",dep:"<path d='M12 3v12m-5-5 5 5 5-5M4 21h16'/>",admin:"<circle cx='12' cy='12' r='3'/><path d='M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2'/>"};
@@ -1068,6 +1072,8 @@ S.bpSel=new Set();S.bpF='all';S.bpq='';S.bpcf=0;S.wds=[];S.wdn=0;
 [MARKET[6],MARKET[8],MARKET[10]].forEach(m=>S.inv.push(mk(m,{stk:[]})));
 [0,2*DAYMS+5*36e5,0,6*DAYMS+23*36e5,12*36e5,0,4*DAYMS+2*36e5,1*DAYMS+9*36e5].forEach((ms,k)=>{if(S.inv[k]&&ms)S.inv[k].lock=Date.now()+ms});
 const isLocked=i=>i.lock>Date.now();
+const avail=()=>S.inv.filter(i=>!isLocked(i));
+const lockedNote=()=>{const n=S.inv.length-avail().length;return n?`<p class='mut'>${n} item${n>1?'s are':' is'} still trade-locked. You'll find ${n>1?'them':'it'} in your <a href='#' onclick="event.preventDefault();tab('backpack')">Backpack</a> until the lock ends.</p>`:''};
 const LOCKI="<rect x='5' y='11' width='14' height='10' rx='2'/><path d='M8 11V8a4 4 0 018 0v3'/>";
 const UNLOCKI="<rect x='5' y='11' width='14' height='10' rx='2'/><path d='M8 11V8a4 4 0 017.5-1.500'/>";
 const lockTag=i=>isLocked(i)?`<span class='lkb' data-lock='${i.lock}'>${XI(LOCKI)}<b>${fmtCd(Math.floor((i.lock-Date.now())/1000))}</b></span>`:'';
